@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>RGA Consultoria de RH - Conectando Talentos, Construindo Futuros | Manaus-AM</title>
+    <meta name="description" content="RGA Consultoria oferece soluções estratégicas em RH com foco em recrutamento e seleção por competências. +200 profissionais recolocados, +150 empresas atendidas. Atendemos no Norte, Centro-Oeste e Nordeste do Brasil.">
+    <meta name="keywords" content="consultoria rh, recursos humanos manaus, recrutamento por competências, seleção de talentos, treinamento, desenvolvimento de equipes, rga consultoria, disc, avaliação comportamental">
+    <meta name="author" content="RGA Consultoria de RH">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.consultoriarga.com.br">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.consultoriarga.com.br">
+    <meta property="og:title" content="RGA Consultoria de RH - Conectando Talentos, Construindo Futuros">
+    <meta property="og:description" content="Especialistas em recrutamento e seleção por competências. +200 profissionais recolocados, 95% de assertividade, garantia de 30 dias.">
+    <meta property="og:image" content="https://www.consultoriarga.com.br/logo.png">
+    <meta property="og:locale" content="pt_BR">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.consultoriarga.com.br">
+    <meta property="twitter:title" content="RGA Consultoria de RH - Conectando Talentos, Construindo Futuros">
+    <meta property="twitter:description" content="Especialistas em recrutamento e seleção por competências. +200 profissionais recolocados, 95% de assertividade.">
+    <meta property="twitter:image" content="https://www.consultoriarga.com.br/logo.png">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="logo.png">
+    
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://cdn.tailwindcss.com">
+    <link rel="preconnect" href="https://challenges.cloudflare.com">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Cloudflare Turnstile -->
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "RGA Consultoria de RH",
+      "alternateName": "Instituto RGA de Desenvolvimento Humano Ltda",
+      "url": "https://www.consultoriarga.com.br",
+      "logo": "https://www.consultoriarga.com.br/logo.png",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+55-92-98152-2065",
+        "contactType": "customer service",
+        "areaServed": ["BR-NO", "BR-CO", "BR-NE"],
+        "availableLanguage": "Portuguese"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "R. das Águias, 960",
+        "addressLocality": "Manaus",
+        "addressRegion": "AM",
+        "postalCode": "69073-140",
+        "addressCountry": "BR"
+      },
+      "sameAs": [
+        "https://www.instagram.com/rgaconsultoriaderh/"
+      ],
+      "taxID": "55.534.852/0001-50"
+    }
+    </script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -5px rgba(0, 0, 0, 0.15);
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 6px;
+            background: #000;
+            color: #fff;
+            padding: 8px 16px;
+            text-decoration: none;
+            border-radius: 4px;
+            z-index: 1000;
+            font-size: 14px;
+        }
+        
+        .skip-link:focus {
+            top: 6px;
+        }
+        
+        *:focus {
+            outline: 3px solid #667eea;
+            outline-offset: 2px;
+        }
+        
+        .honeypot {
+            position: absolute;
+            left: -9999px;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+        }
+        
+        .methodology-step {
+            position: relative;
+            padding-left: 3rem;
+        }
+        
+        .methodology-step::before {
+            content: '';
+            position: absolute;
+            left: 0.75rem;
+            top: 3rem;
+            width: 2px;
+            height: calc(100% - 3rem);
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .methodology-step:last-child::before {
+            display: none;
+        }
+        
+        .step-number {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.125rem;
+        }
+        
+        .service-icon {
+            width: 4rem;
+            height: 4rem;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        @media (max-width: 768px) {
+            .methodology-step {
+                padding-left: 2.5rem;
+            }
+            
+            .step-number {
+                width: 2rem;
+                height: 2rem;
+                font-size: 0.875rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Skip Link for Accessibility -->
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+    
+    <!-- Header -->
+    <header class="bg-white shadow-md fixed w-full top-0 z-50" role="banner">
+        <nav class="container mx-auto px-6 py-4" role="navigation" aria-label="Navegação principal">
+            <div class="flex justify-between items-center">
+                <a href="#inicio" class="flex items-center space-x-3" aria-label="Página inicial da RGA Consultoria">
+                    <img src="logo.png" alt="Logo da RGA Consultoria de Recursos Humanos - símbolo colorido representando união e diversidade" class="h-12 w-auto">
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-800">RGA Consultoria</h1>
+                        <p class="text-xs text-gray-500">Recursos Humanos</p>
+                    </div>
+                </a>
+                
+                <div class="hidden md:flex space-x-8" role="menubar">
+                    <a href="#inicio" class="nav-link text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Início</a>
+                    <a href="#servicos" class="nav-link text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Serviços</a>
+                    <a href="#metodologia" class="nav-link text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Metodologia</a>
+                    <a href="#sobre" class="nav-link text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Sobre</a>
+                    <a href="#contato" class="nav-link text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Contato</a>
+                </div>
+                
+                <a href="#contato" class="hidden md:block bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-6 py-2.5 rounded-lg font-semibold hover:from-indigo-700 hover:to-purple-700 transition transform hover:scale-105" aria-label="Ir para seção de contato">
+                    Fale Conosco
+                </a>
+                
+                <button id="menuBtn" class="md:hidden text-gray-700 p-2" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobileMenu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4 border-t border-gray-100 pt-4" role="menu" aria-labelledby="menuBtn">
+                <a href="#inicio" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Início</a>
+                <a href="#servicos" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Serviços</a>
+                <a href="#metodologia" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Metodologia</a>
+                <a href="#sobre" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Sobre</a>
+                <a href="#contato" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Contato</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section id="inicio" class="gradient-bg text-white pt-32 pb-24" role="banner" aria-labelledby="hero-title">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto text-center fade-in">
+                    <h2 id="hero-title" class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+                        Conectando Talentos,<br>Construindo Futuros
+                    </h2>
+                    <p class="text-xl md:text-2xl mb-10 opacity-95 leading-relaxed">
+                        Especialistas em Recrutamento e Seleção por Competências, impulsionando o sucesso da sua empresa com os profissionais certos no lugar certo.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="#contato" class="bg-white text-indigo-600 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition transform hover:scale-105 shadow-lg">
+                            Solicite uma Proposta
+                        </a>
+                        <a href="#metodologia" class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-indigo-600 transition">
+                            Conheça Nossa Metodologia
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="py-20 bg-white" aria-labelledby="stats-title">
+            <div class="container mx-auto px-6">
+                <h2 id="stats-title" class="sr-only">Nossos Números e Resultados</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="stat-card">
+                        <div class="text-5xl font-bold gradient-text mb-2">+200</div>
+                        <div class="text-gray-600 font-medium">Profissionais Recolocados</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="text-5xl font-bold gradient-text mb-2">+150</div>
+                        <div class="text-gray-600 font-medium">Empresas Atendidas</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="text-5xl font-bold gradient-text mb-2">95%</div>
+                        <div class="text-gray-600 font-medium">Nível de Assertividade</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="text-5xl font-bold gradient-text mb-2">7 dias</div>
+                        <div class="text-gray-600 font-medium">Atendimento da Demanda</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="servicos" class="py-24 bg-gray-50" aria-labelledby="services-title">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 id="services-title" class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Nossos Serviços</h2>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                        Oferecemos soluções completas e personalizadas para todas as necessidades de Recursos Humanos da sua empresa, com foco em resultados sustentáveis.
+                    </p>
+                </div>
+            
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Recrutamento e Seleção - DESTAQUE -->
+                    <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border-2 border-indigo-200 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 bg-gradient-to-br from-indigo-600 to-purple-600 text-white text-xs font-bold px-3 py-1 rounded-bl-lg">
+                            DESTAQUE
+                        </div>
+                        <div class="service-icon bg-gradient-to-br from-indigo-100 to-purple-100">
+                            <svg class="w-8 h-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Recrutamento e Seleção por Competências</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            Nossa metodologia vai além do currículo. Identificamos as competências comportamentais e técnicas essenciais para cada vaga, garantindo um alinhamento perfeito entre o candidato e a cultura da sua empresa.
+                        </p>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Mapeamento de perfil comportamental (DISC)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Assertividade na alocação do candidato</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Consulta de antecedentes e referências</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span><strong>Garantia de reposição de até 30 dias</strong></span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Treinamento e Desenvolvimento -->
+                    <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                        <div class="service-icon bg-gradient-to-br from-green-100 to-emerald-100">
+                            <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Treinamento e Desenvolvimento</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            Oferecemos programas de capacitação personalizados para desenvolver as habilidades de suas equipes e líderes, fortalecendo a cultura organizacional.
+                        </p>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Desenvolvimento de liderança</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Programas de capacitação técnica e comportamental</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Avaliação de desempenho e planos de sucessão</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Consultoria em RH -->
+                    <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                        <div class="service-icon bg-gradient-to-br from-purple-100 to-pink-100">
+                            <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Consultoria em RH</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            Assessoria estratégica para otimizar processos e políticas de recursos humanos, alinhando gestão de pessoas aos objetivos do negócio.
+                        </p>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Diagnóstico organizacional</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Reestruturação de processos de RH</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Desenvolvimento de políticas e procedimentos</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Avaliação Comportamental (DISC) -->
+                    <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                        <div class="service-icon bg-gradient-to-br from-orange-100 to-red-100">
+                            <svg class="w-8 h-8 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Avaliação Comportamental (DISC)</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            Aplicamos ferramentas validadas, como o teste DISC, para mapear o perfil dos candidatos e apoiar decisões estratégicas em contratações, promoções e desenvolvimento de equipes.
+                        </p>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Mapeamento de perfil comportamental</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Análise de compatibilidade com a vaga</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Relatórios detalhados e personalizados</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Clima Organizacional -->
+                    <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                        <div class="service-icon bg-gradient-to-br from-blue-100 to-cyan-100">
+                            <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Pesquisa de Clima Organizacional</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            Avaliamos o ambiente de trabalho e o nível de satisfação dos colaboradores, identificando oportunidades de melhoria para aumentar o engajamento e a produtividade.
+                        </p>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Diagnóstico do ambiente de trabalho</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Análise de satisfação e engajamento</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Plano de ação para melhorias</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Atendimento Flexível -->
+                    <div class="card-hover bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                        <div class="service-icon bg-gradient-to-br from-yellow-100 to-amber-100">
+                            <svg class="w-8 h-8 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Atendimento Flexível e Emergencial</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            Ideal para empresas que precisam de suporte pontual em processos de RH, como fechamento de vagas específicas, elaboração de políticas ou apoio em situações emergenciais.
+                        </p>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Atendimento sob demanda</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Suporte em situações emergenciais</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Flexibilidade e agilidade</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Methodology Section -->
+        <section id="metodologia" class="py-24 bg-white" aria-labelledby="methodology-title">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 id="methodology-title" class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
+                        Nossa Metodologia de Recrutamento por Competências
+                    </h2>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                        Um processo estruturado e validado que garante a contratação dos profissionais mais adequados para cada posição, reduzindo turnover e aumentando a performance das equipes.
+                    </p>
+                </div>
+                
+                <div class="max-w-4xl mx-auto space-y-12">
+                    <!-- Step 1 -->
+                    <div class="methodology-step">
+                        <div class="step-number" aria-label="Etapa 1">1</div>
+                        <div class="bg-gray-50 p-8 rounded-xl">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4">Alinhamento de Competências</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                Iniciamos com um mapeamento detalhado das competências técnicas e comportamentais necessárias para a vaga, alinhando expectativas com a cultura organizacional e os objetivos estratégicos da empresa. Isso garante que busquemos candidatos que não apenas possuam as habilidades técnicas, mas que também se encaixem perfeitamente no ambiente de trabalho.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2 -->
+                    <div class="methodology-step">
+                        <div class="step-number" aria-label="Etapa 2">2</div>
+                        <div class="bg-gray-50 p-8 rounded-xl">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4">Avaliação Psicológica e Comportamental (DISC)</h3>
+                            <p class="text-gray-600 leading-relaxed mb-4">
+                                Aplicamos o teste DISC, uma ferramenta reconhecida internacionalmente, para mapear o perfil comportamental dos candidatos. Essa avaliação nos permite identificar características como estilo de comunicação, motivadores, forma de lidar com desafios e trabalho em equipe.
+                            </p>
+                            <div class="bg-white p-6 rounded-lg border border-indigo-100">
+                                <h4 class="font-semibold text-gray-800 mb-3">O que é o DISC?</h4>
+                                <p class="text-gray-600 text-sm leading-relaxed">
+                                    O DISC é uma metodologia que classifica comportamentos em quatro perfis principais: <strong>Dominância</strong> (foco em resultados), <strong>Influência</strong> (foco em pessoas), <strong>Estabilidade</strong> (foco em processos) e <strong>Conformidade</strong> (foco em qualidade). Essa análise permite prever como o candidato se comportará em diferentes situações de trabalho.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3 -->
+                    <div class="methodology-step">
+                        <div class="step-number" aria-label="Etapa 3">3</div>
+                        <div class="bg-gray-50 p-8 rounded-xl">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4">Consulta de Antecedentes e Referências</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                Realizamos uma verificação minuciosa das informações fornecidas pelo candidato, incluindo consulta a referências profissionais anteriores e validação de experiências. Esse processo garante a veracidade das informações e proporciona maior segurança e confiabilidade na contratação, minimizando riscos para a empresa.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 4 -->
+                    <div class="methodology-step">
+                        <div class="step-number" aria-label="Etapa 4">4</div>
+                        <div class="bg-gray-50 p-8 rounded-xl">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4">Apresentação de Candidatos e Acompanhamento</h3>
+                            <p class="text-gray-600 leading-relaxed mb-4">
+                                Apresentamos apenas os candidatos que atendem rigorosamente aos critérios estabelecidos, acompanhados de relatórios detalhados com análise de perfil, competências e recomendações. Após a contratação, oferecemos suporte contínuo e garantia de reposição de até 30 dias, caso o profissional não atenda às expectativas.
+                            </p>
+                            <div class="flex items-center space-x-2 text-indigo-600 font-semibold">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Garantia de 30 dias de reposição</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Diferenciais -->
+                <div class="mt-16 bg-gradient-to-br from-indigo-50 to-purple-50 p-10 rounded-2xl">
+                    <h3 class="text-3xl font-bold text-gray-800 mb-8 text-center">Nossos Diferenciais</h3>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-white p-6 rounded-xl shadow-sm">
+                            <div class="w-12 h-12 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-lg flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-800 mb-2">Especialização</h4>
+                            <p class="text-gray-600 text-sm">Especialistas em recrutamento por competências com metodologia validada e resultados comprovados.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm">
+                            <div class="w-12 h-12 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-lg flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-800 mb-2">Cobertura Nacional</h4>
+                            <p class="text-gray-600 text-sm">Atendimento online em todo o Brasil, com foco nas regiões Norte, Centro-Oeste e Nordeste.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm">
+                            <div class="w-12 h-12 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-lg flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <h4 class="font-bold text-gray-800 mb-2">Agilidade</h4>
+                            <p class="text-gray-600 text-sm">Atendimento da demanda em até 7 dias, com processos otimizados e eficientes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="sobre" class="py-24 bg-gray-50" aria-labelledby="about-title">
+            <div class="container mx-auto px-6">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <h2 id="about-title" class="text-4xl md:text-5xl font-bold text-gray-800 mb-6">Quem Somos</h2>
+                        <div class="space-y-6 text-gray-600 leading-relaxed text-lg">
+                            <p>
+                                O <strong>Instituto RGA de Desenvolvimento Humano</strong> é uma consultoria de recursos humanos sediada em Manaus (AM) com atuação nacional. Somos especialistas em conectar empresas aos melhores talentos, utilizando uma metodologia focada em competências para garantir resultados sustentáveis e duradouros.
+                            </p>
+                            <p>
+                                Nossa equipe é especializada em <strong>recrutamento e seleção por competências</strong>, atendendo clientes de todo o Brasil com excelência e personalização. Acreditamos que o sucesso de uma empresa começa com as pessoas certas nos lugares certos.
+                            </p>
+                            <p>
+                                Atuamos principalmente nas regiões <strong>Norte, Centro-Oeste e Nordeste</strong>, oferecendo atendimento online e suporte próximo e personalizado, com opção de exclusividade por segmento.
+                            </p>
+                        </div>
+                        
+                        <div class="mt-10 grid grid-cols-2 gap-6">
+                            <div class="bg-white p-6 rounded-xl shadow-sm text-center">
+                                <div class="w-12 h-12 bg-gradient-to-br from-indigo-100 to-purple-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                    <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="font-bold text-gray-800 mb-2">Visão</h3>
+                                <p class="text-gray-600 text-sm">Ser reconhecida nacionalmente pela qualidade e inovação em consultoria de RH.</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-xl shadow-sm text-center">
+                                <div class="w-12 h-12 bg-gradient-to-br from-indigo-100 to-purple-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                    <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="font-bold text-gray-800 mb-2">Missão</h3>
+                                <p class="text-gray-600 text-sm">Ofertar serviços personalizados para o desenvolvimento do talento humano e resultados sustentáveis.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="relative">
+                        <div class="bg-gradient-to-br from-indigo-600 to-purple-600 rounded-2xl p-8 text-white">
+                            <h3 class="text-2xl font-bold mb-6">Por que escolher a RGA?</h3>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <svg class="w-6 h-6 mr-3 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                    </svg>
+                                    <span><strong>Metodologia validada:</strong> Processos estruturados com base em competências e ferramentas reconhecidas como o DISC.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <svg class="w-6 h-6 mr-3 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                    </svg>
+                                    <span><strong>Resultados comprovados:</strong> +200 profissionais recolocados e 95% de assertividade nas contratações.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <svg class="w-6 h-6 mr-3 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                    </svg>
+                                    <span><strong>Atendimento personalizado:</strong> Suporte próximo e exclusivo, adaptado às necessidades de cada cliente.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <svg class="w-6 h-6 mr-3 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                    </svg>
+                                    <span><strong>Garantia de qualidade:</strong> Reposição de candidatos em até 30 dias, sem custos adicionais.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <svg class="w-6 h-6 mr-3 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                    </svg>
+                                    <span><strong>Agilidade:</strong> Atendimento da demanda em até 7 dias, com processos otimizados.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contato" class="py-24 bg-white" aria-labelledby="contact-title">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 id="contact-title" class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Entre em Contato</h2>
+                    <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                        Pronto para encontrar os talentos que sua empresa precisa? Fale conosco e descubra como podemos ajudar!
+                    </p>
+                </div>
+                
+                <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12">
+                    <!-- Contact Info -->
+                    <div class="space-y-8">
+                        <div class="bg-gradient-to-br from-indigo-50 to-purple-50 p-8 rounded-2xl">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-6">Informações de Contato</h3>
+                            <div class="space-y-6">
+                                <div class="flex items-start">
+                                    <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800 mb-1">Telefone / WhatsApp</h4>
+                                        <a href="tel:+5592981522065" class="text-gray-600 hover:text-indigo-600 transition">(92) 98152-2065</a>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800 mb-1">E-mail</h4>
+                                        <a href="mailto:oportunidades@consultoriarga.com.br" class="text-gray-600 hover:text-indigo-600 transition">oportunidades@consultoriarga.com.br</a>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800 mb-1">Endereço</h4>
+                                        <p class="text-gray-600">R. das Águias, 960 - São Lázaro<br>Manaus - AM, 69073-140</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                        <svg class="w-6 h-6 text-indigo-600" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800 mb-1">Instagram</h4>
+                                        <a href="https://www.instagram.com/rgaconsultoriaderh/" target="_blank" rel="noopener noreferrer" class="text-gray-600 hover:text-indigo-600 transition">@rgaconsultoriaderh</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gray-50 p-6 rounded-xl">
+                            <h4 class="font-semibold text-gray-800 mb-3">Horário de Atendimento</h4>
+                            <p class="text-gray-600">Segunda a Sexta: 8h às 18h</p>
+                            <p class="text-gray-600 text-sm mt-2">Atendimento online em todo o Brasil</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Form -->
+                    <div class="bg-gray-50 p-8 rounded-2xl">
+                        <form id="contactForm" action="https://formspree.io/f/mnngbjkg" method="POST" class="space-y-6" novalidate aria-label="Formulário de contato">
+                            <!-- Honeypot field for spam protection -->
+                            <div class="honeypot">
+                                <label for="website">Website (deixe em branco):</label>
+                                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                            </div>
+                            
+                            <!-- Cloudflare Turnstile token (hidden field) -->
+                            <input type="hidden" id="cf-turnstile-response" name="cf-turnstile-response" value="">
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="nome" class="block text-sm font-medium text-gray-700 mb-2">Nome *</label>
+                                    <input type="text" id="nome" name="name" required 
+                                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
+                                           autocomplete="name" aria-describedby="nome-error">
+                                    <div id="nome-error" class="text-red-600 text-sm mt-1 hidden" role="alert"></div>
+                                </div>
+                                <div>
+                                    <label for="empresa" class="block text-sm font-medium text-gray-700 mb-2">Empresa</label>
+                                    <input type="text" id="empresa" name="company" 
+                                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
+                                           autocomplete="organization">
+                                </div>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-gray-700 mb-2">E-mail *</label>
+                                    <input type="email" id="email" name="email" required 
+                                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
+                                           autocomplete="email" aria-describedby="email-error">
+                                    <div id="email-error" class="text-red-600 text-sm mt-1 hidden" role="alert"></div>
+                                </div>
+                                <div>
+                                    <label for="telefone" class="block text-sm font-medium text-gray-700 mb-2">Telefone</label>
+                                    <input type="tel" id="telefone" name="phone" 
+                                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
+                                           autocomplete="tel" placeholder="(92) 99999-9999">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label for="servico" class="block text-sm font-medium text-gray-700 mb-2">Serviço de Interesse</label>
+                                <select id="servico" name="service" 
+                                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
+                                    <option value="">Selecione um serviço</option>
+                                    <option value="recrutamento">Recrutamento & Seleção por Competências</option>
+                                    <option value="treinamento">Treinamento & Desenvolvimento</option>
+                                    <option value="consultoria">Consultoria em RH</option>
+                                    <option value="disc">Avaliação Comportamental (DISC)</option>
+                                    <option value="clima">Pesquisa de Clima Organizacional</option>
+                                    <option value="flexivel">Atendimento Flexível</option>
+                                    <option value="outros">Outros</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label for="mensagem" class="block text-sm font-medium text-gray-700 mb-2">Mensagem *</label>
+                                <textarea id="mensagem" name="message" rows="4" required 
+                                          class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition" 
+                                          placeholder="Conte-nos sobre suas necessidades..."
+                                          aria-describedby="mensagem-error"></textarea>
+                                <div id="mensagem-error" class="text-red-600 text-sm mt-1 hidden" role="alert"></div>
+                            </div>
+                            
+                            <!-- Cloudflare Turnstile Widget -->
+                            <div class="cf-turnstile" 
+                                 data-sitekey="0x4AAAAAAB5deTQyj8cB4syY" 
+                                 data-callback="onTurnstileSuccess"
+                                 data-theme="light"
+                                 data-size="normal"></div>
+                            
+                            <div id="form-status" class="hidden" role="status" aria-live="polite"></div>
+                            
+                            <button type="submit" id="submit-btn" 
+                                    class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-4 px-6 rounded-lg font-semibold hover:from-indigo-700 hover:to-purple-700 transition transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
+                                    aria-describedby="form-status">
+                                <span id="submit-text">Enviar Mensagem</span>
+                                <span id="submit-loading" class="hidden">Enviando...</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16" role="contentinfo">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <!-- Company Info -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <img src="logo.png" alt="Logo da RGA Consultoria" class="h-12 w-auto">
+                        <div>
+                            <h3 class="text-xl font-bold">RGA Consultoria</h3>
+                            <p class="text-sm text-gray-400">Recursos Humanos</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Conectando talentos e construindo futuros através de soluções inovadoras em Recursos Humanos. Especialistas em recrutamento e seleção por competências.
+                    </p>
+                    <div class="space-y-2 text-sm text-gray-400">
+                        <p><strong class="text-white">Razão Social:</strong> Instituto RGA de Desenvolvimento Humano Ltda</p>
+                        <p><strong class="text-white">CNPJ:</strong> 55.534.852/0001-50</p>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Links Rápidos</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#inicio" class="hover:text-white transition">Início</a></li>
+                        <li><a href="#servicos" class="hover:text-white transition">Serviços</a></li>
+                        <li><a href="#metodologia" class="hover:text-white transition">Metodologia</a></li>
+                        <li><a href="#sobre" class="hover:text-white transition">Sobre Nós</a></li>
+                        <li><a href="#contato" class="hover:text-white transition">Contato</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Services -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Serviços</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#servicos" class="hover:text-white transition">Recrutamento & Seleção</a></li>
+                        <li><a href="#servicos" class="hover:text-white transition">Treinamento</a></li>
+                        <li><a href="#servicos" class="hover:text-white transition">Consultoria em RH</a></li>
+                        <li><a href="#servicos" class="hover:text-white transition">Avaliação DISC</a></li>
+                        <li><a href="#servicos" class="hover:text-white transition">Clima Organizacional</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Social Media -->
+            <div class="border-t border-gray-800 pt-8 mb-8">
+                <div class="flex justify-center space-x-6">
+                    <a href="https://www.instagram.com/rgaconsultoriaderh/" target="_blank" rel="noopener noreferrer" 
+                       class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-indigo-600 transition"
+                       aria-label="Instagram da RGA Consultoria">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                    <a href="https://wa.me/5592981522065" target="_blank" rel="noopener noreferrer" 
+                       class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-green-600 transition"
+                       aria-label="WhatsApp da RGA Consultoria">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Bottom Footer -->
+            <div class="border-t border-gray-800 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center text-gray-400 text-sm">
+                    <p>&copy; 2024 RGA Consultoria de RH. Todos os direitos reservados.</p>
+                    <div class="flex space-x-6 mt-4 md:mt-0">
+                        <a href="#" class="hover:text-white transition">Política de Privacidade</a>
+                        <a href="#" class="hover:text-white transition">Termos de Uso</a>
+                        <a href="#" class="hover:text-white transition">LGPD</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/5592981522065?text=Olá! Gostaria de saber mais sobre os serviços da RGA Consultoria." 
+       target="_blank" 
+       rel="noopener noreferrer"
+       class="fixed bottom-6 right-6 bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-2xl transition-all duration-300 transform hover:scale-110 z-50 animate-pulse"
+       aria-label="Entrar em contato via WhatsApp"
+       title="Fale conosco pelo WhatsApp">
+        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+        </svg>
+    </a>
+
+    <script>
+        // Mobile menu toggle with accessibility
+        document.getElementById('menuBtn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const isHidden = mobileMenu.classList.contains('hidden');
+            
+            mobileMenu.classList.toggle('hidden');
+            this.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+            this.setAttribute('aria-label', isHidden ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                
+                if (targetElement) {
+                    const headerHeight = 80;
+                    const elementPosition = targetElement.offsetTop - headerHeight;
+                    
+                    window.scrollTo({
+                        top: elementPosition,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    document.getElementById('mobileMenu').classList.add('hidden');
+                    document.getElementById('menuBtn').setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+
+        // Cloudflare Turnstile callback
+        let turnstileToken = null;
+        
+        window.onTurnstileSuccess = function(token) {
+            turnstileToken = token;
+            // Store token in hidden field
+            document.getElementById('cf-turnstile-response').value = token;
+            // Enable submit button
+            document.getElementById('submit-btn').disabled = false;
+        };
+
+        // Formspree form handling
+        const form = document.getElementById('contactForm');
+        const statusDiv = document.getElementById('form-status');
+        
+        // Disable submit button initially until Turnstile is completed
+        document.getElementById('submit-btn').disabled = true;
+
+        async function handleSubmit(event) {
+            event.preventDefault();
+            
+            // Check honeypot
+            if (document.getElementById('website').value !== '') return;
+            
+            // Check Turnstile token
+            if (!turnstileToken) {
+                statusDiv.innerHTML = "✗ Por favor, complete a verificação de segurança.";
+                statusDiv.className = 'text-red-700 bg-red-50 p-4 rounded-lg border border-red-200';
+                statusDiv.classList.remove('hidden');
+                return;
+            }
+
+            const submitBtn = document.getElementById('submit-btn');
+            const submitText = document.getElementById('submit-text');
+            const submitLoading = document.getElementById('submit-loading');
+            
+            submitBtn.disabled = true;
+            submitText.classList.add('hidden');
+            submitLoading.classList.remove('hidden');
+
+            const data = new FormData(event.target);
+            
+            try {
+                const response = await fetch(event.target.action, {
+                    method: form.method,
+                    body: data,
+                    headers: { 'Accept': 'application/json' }
+                });
+
+                if (response.ok) {
+                    statusDiv.innerHTML = "✓ Obrigado! Sua mensagem foi enviada com sucesso. Entraremos em contato em breve.";
+                    statusDiv.className = 'text-green-700 bg-green-50 p-4 rounded-lg border border-green-200';
+                    form.reset();
+                    // Reset Turnstile
+                    turnstileToken = null;
+                    document.getElementById('cf-turnstile-response').value = '';
+                    if (window.turnstile) {
+                        window.turnstile.reset();
+                    }
+                    submitBtn.disabled = true;
+                } else {
+                    const responseData = await response.json();
+                    if (Object.hasOwn(responseData, 'errors')) {
+                        statusDiv.innerHTML = "✗ " + responseData["errors"].map(error => error["message"]).join(", ");
+                    } else {
+                        statusDiv.innerHTML = "✗ Oops! Houve um problema ao enviar seu formulário. Por favor, tente novamente.";
+                    }
+                    statusDiv.className = 'text-red-700 bg-red-50 p-4 rounded-lg border border-red-200';
+                }
+            } catch (error) {
+                statusDiv.innerHTML = "✗ Oops! Houve um problema ao enviar seu formulário. Por favor, tente novamente ou entre em contato via WhatsApp.";
+                statusDiv.className = 'text-red-700 bg-red-50 p-4 rounded-lg border border-red-200';
+            } finally {
+                statusDiv.classList.remove('hidden');
+                submitBtn.disabled = false;
+                submitText.classList.remove('hidden');
+                submitLoading.classList.add('hidden');
+            }
+        }
+        
+        form.addEventListener("submit", handleSubmit);
+
+        // Fade in animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry =>
+
+ {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for fade-in animation
+        document.querySelectorAll('.stat-card, .card-hover, .methodology-step').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
