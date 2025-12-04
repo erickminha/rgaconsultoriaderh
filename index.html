@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -553,22 +553,7 @@
 
 
 
-        <!-- SEÇÃO DE OPORTUNIDADES -->
-        <section id="oportunidades" class="py-24 bg-gray-50" aria-labelledby="opportunities-title">
-            <div class="container mx-auto px-6">
-                <div class="max-w-4xl mx-auto">
-                    <h2 id="opportunities-title" class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Oportunidades Abertas</h2>
-                    <p class="text-lg text-gray-600 mb-12">Confira as vagas disponíveis e envie seu currículo para nossa equipe.</p>
-                    
-                    <div id="vagas-container" class="space-y-6">
-                        <!-- As vagas serão carregadas aqui dinamicamente -->
-                        <div class="text-center py-8">
-                            <p class="text-gray-500">Carregando oportunidades...</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+
 
 
         <section id="contato" class="py-24 bg-white" aria-labelledby="contact-title">
@@ -872,10 +857,12 @@
         // Função para buscar dados da planilha
         async function carregarVagas() {
             try {
-                // URL da API do Google Sheets (CSV format)
-                const url = `https://docs.google.com/spreadsheets/d/e/${SHEET_ID}/gviz/query?tqx=out:csv&gid=1431069986`;
+                // URL alternativa da API do Google Sheets
+                const url = `https://docs.google.com/spreadsheets/d/2PACX-1vTc97DNJKoVJTNyaKqULT11iXOoIgXAlAfIpweQAuWi4wjvXVJH1EWoFpYHNWU2vU5gI4l8DUxdDLDe/export?format=csv&gid=1431069986`;
                 
                 const response = await fetch(url);
+                if (!response.ok) throw new Error('Erro ao buscar planilha');
+                
                 const csv = await response.text();
                 
                 // Parse CSV
@@ -885,11 +872,10 @@
                 // Começar do índice 1 para pular header
                 for (let i = 1; i < linhas.length; i++) {
                     const linha = linhas[i];
-                    
-                    // Parse CSV simples
                     const valores = parseCSV(linha);
                     
-                    if (valores.length > 16) { // Coluna Q é a 17ª (índice 16)
+                    // Coluna Q é a 17ª (índice 16)
+                    if (valores.length > 16) {
                         const status = valores[16]?.trim().toLowerCase() || '';
                         
                         // Mostrar apenas vagas com status "ok"
@@ -1006,8 +992,33 @@
         // Carregar vagas ao iniciar
         document.addEventListener('DOMContentLoaded', carregarVagas);
 
-        // Recarregar vagas a cada 30 segundos (para atualizar automaticamente)
+        // Recarregar vagas a cada 30 segundos
         setInterval(carregarVagas, 30000);
+    </script>
+
+
+    <!-- BOTÃO VOLTAR AO TOPO -->
+    <button id="backToTop" class="fixed bottom-8 right-8 bg-gradient-to-r from-indigo-600 to-purple-600 text-white p-3 rounded-full shadow-lg hover:shadow-xl transition transform hover:scale-110 z-40 hidden" aria-label="Voltar ao topo">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+        </svg>
+    </button>
+
+    <script>
+        // Botão voltar ao topo
+        const backToTopBtn = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.remove('hidden');
+            } else {
+                backToTopBtn.classList.add('hidden');
+            }
+        });
+        
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
     </script>
 
 </body>
