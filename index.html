@@ -199,7 +199,122 @@
             overflow: hidden;
         }
         
+        /* Table Styles */
+        .jobs-table {
+            width: 100%;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        .jobs-table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .jobs-table th {
+            color: white;
+            font-weight: 600;
+            text-align: left;
+            padding: 16px 20px;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .jobs-table tbody tr {
+            border-bottom: 1px solid #e5e7eb;
+            transition: background-color 0.2s ease;
+        }
+        
+        .jobs-table tbody tr:hover {
+            background-color: #f9fafb;
+        }
+        
+        .jobs-table tbody tr:last-child {
+            border-bottom: none;
+        }
+        
+        .jobs-table td {
+            padding: 16px 20px;
+            color: #374151;
+            font-size: 0.95rem;
+            vertical-align: top;
+        }
+        
+        .apply-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .apply-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+        
+        /* Responsive table */
         @media (max-width: 768px) {
+            .jobs-table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                border-radius: 8px;
+            }
+            
+            .jobs-table thead {
+                display: none;
+            }
+            
+            .jobs-table tbody, 
+            .jobs-table tr, 
+            .jobs-table td {
+                display: block;
+                width: 100%;
+            }
+            
+            .jobs-table tr {
+                margin-bottom: 16px;
+                border: 1px solid #e5e7eb;
+                border-radius: 8px;
+                padding: 0;
+                background: white;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            }
+            
+            .jobs-table td {
+                padding: 12px 16px;
+                border-bottom: 1px solid #e5e7eb;
+                position: relative;
+                padding-left: 40%;
+            }
+            
+            .jobs-table td:last-child {
+                border-bottom: none;
+            }
+            
+            .jobs-table td::before {
+                content: attr(data-label);
+                position: absolute;
+                left: 16px;
+                width: 35%;
+                padding-right: 16px;
+                font-weight: 600;
+                color: #6b7280;
+                font-size: 0.875rem;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+            }
+            
             .methodology-step {
                 padding-left: 2.5rem;
             }
@@ -209,6 +324,27 @@
                 height: 2rem;
                 font-size: 0.875rem;
             }
+        }
+        
+        /* Status badge */
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .status-open {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+        
+        .status-closed {
+            background-color: #fee2e2;
+            color: #991b1b;
         }
     </style>
 </head>
@@ -558,11 +694,17 @@
                     </p>
                 </div>
                 
-                <div id="anuncios-container" class="grid gap-8 max-w-4xl mx-auto">
+                <div id="anuncios-container" class="bg-white rounded-2xl shadow-lg overflow-hidden">
                     <div class="text-center py-12">
                         <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto"></div>
                         <p class="mt-4 text-gray-600">Carregando anúncios...</p>
                     </div>
+                </div>
+                
+                <div class="text-center mt-8">
+                    <a href="${FORMS_URL}" target="_blank" class="inline-block bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-8 py-3 rounded-lg font-bold hover:shadow-lg transition transform hover:-translate-y-1">
+                        Cadastrar Currículo no Banco de Talentos
+                    </a>
                 </div>
             </div>
         </section>
@@ -779,23 +921,6 @@
             });
         });
 
-        // Modal Logic
-        function toggleModal(modalID){
-            const modal = document.getElementById(modalID);
-            modal.classList.toggle('opacity-0');
-            modal.classList.toggle('pointer-events-none');
-            document.body.classList.toggle('modal-active');
-            const container = modal.querySelector('.modal-container');
-            container.classList.toggle('scale-95');
-            container.classList.toggle('scale-100');
-        }
-
-        document.querySelectorAll('.modal').forEach(modal => {
-            modal.addEventListener('click', function(e) {
-                if (e.target === this) toggleModal(this.id);
-            });
-        });
-
         // Cloudflare & Form Logic
         let turnstileToken = null;
         window.onTurnstileSuccess = function(token) {
@@ -818,7 +943,7 @@
             }
 
             const btn = document.getElementById('submit-btn');
-            const originalText = btn.innerText; // Ajuste para capturar texto do botão
+            const originalText = btn.innerText;
             btn.disabled = true;
             btn.innerText = "Enviando...";
 
@@ -843,7 +968,7 @@
                 statusDiv.innerHTML = "❌ Erro ao enviar. Tente novamente ou chame no WhatsApp.";
                 statusDiv.className = "text-red-700 bg-red-50 p-4 rounded-lg border border-red-200 text-center";
                 btn.disabled = false;
-                btn.innerText = originalText; // Restaura texto original
+                btn.innerText = originalText;
             }
             statusDiv.classList.remove('hidden');
         });
@@ -861,7 +986,7 @@
     </script>
 
     <script>
-        // URL da Planilha Publicada (CSV)
+        // URL da Planilha Publicada (CSV) e Formulário
         const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTc97DNJKoVJTNyaKqULT11iXOoIgXAlAfIpweQAuWi4wjvXVJH1EWoFpYHNWU2vU5gI4l8DUxdDLDe/pub?gid=1431069986&single=true&output=csv';
         const FORMS_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSf7QR3UMlsnj3kpwwsyOv9-53mWzAn8w-dKWOsIIj3qi5-XYQ/viewform?usp=dialog';
 
@@ -870,7 +995,6 @@
                 console.log('Iniciando carregamento de anúncios...');
                 
                 // Usamos o Proxy 'allorigins' para contornar o bloqueio de segurança do navegador (CORS)
-                // O Google Sheets, mesmo publicado, bloqueia requisições diretas de outros sites via Javascript
                 const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(CSV_URL)}`;
                 
                 const response = await fetch(proxyUrl);
@@ -896,9 +1020,9 @@
                     const valores = parseCSVLinha(linha);
                     
                     // Verifica se tem colunas suficientes
-                    // Indices assumidos: 1=Cliente, 2=Cargo, 3=Local, 4=Requisitos, 5=Atividades, 6=Salario, 16=Status
+                    // Colunas: 1=Cliente(B), 2=Cargo(C), 3=Local(D), 6=Salário(G), 16=Status(Q)
                     if (valores.length > 2) {
-                        // Tenta pegar o status na coluna 16 (Q), se não existir ou estiver vazio, assume 'ok' se tiver cargo
+                        // Tenta pegar o status na coluna 16 (Q)
                         const status = valores[16] ? valores[16].trim().toLowerCase() : 'ok'; 
                         const cargo = valores[2]?.trim();
 
@@ -908,8 +1032,6 @@
                                 cliente: valores[1]?.trim() || 'Confidencial',
                                 cargo: cargo,
                                 local: valores[3]?.trim() || 'Manaus/AM',
-                                requisitos: valores[4]?.trim() || '',
-                                atividades: valores[5]?.trim() || '',
                                 salario: valores[6]?.trim() || 'A combinar'
                             });
                         }
@@ -924,7 +1046,7 @@
             }
         }
 
-        // Parse CSV robusto (lida com vírgulas dentro de aspas que o Excel/Google Sheets gera)
+        // Parse CSV robusto (lida com vírgulas dentro de aspas)
         function parseCSVLinha(text) {
             let p = '', row = [''], i = 0, r = 0, s = !0, l;
             for (l of text) {
@@ -942,68 +1064,58 @@
         function renderizarAnuncios(anuncios) {
             const container = document.getElementById('anuncios-container');
             
-            // Se não houver anúncios, mostramos o estado vazio COM O BOTÃO
+            // Se não houver anúncios, mostramos o estado vazio
             if (anuncios.length === 0) {
                 container.innerHTML = `
-                    <div class="text-center py-12 bg-white rounded-lg border border-gray-200 shadow-sm">
+                    <div class="text-center py-12">
                         <div class="text-4xl mb-4">📭</div>
                         <p class="text-gray-700 font-medium text-lg">Nenhuma vaga aberta no momento.</p>
                         <p class="text-gray-500 mt-2 text-sm">Mas você ainda pode deixar seu currículo em nosso banco de talentos!</p>
-                        <a href="${FORMS_URL}" target="_blank" class="inline-block mt-6 bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-8 py-3 rounded-lg font-bold hover:shadow-lg transition transform hover:-translate-y-1">
-                            Cadastrar Currículo no Banco de Talentos
-                        </a>
                     </div>`;
                 return;
             }
             
-            // Renderiza os cards das vagas
-            container.innerHTML = anuncios.map(anuncio => `
-                <div class="premium-card p-8 rounded-xl border border-gray-200 hover:border-indigo-300 transition-all duration-300 card-hover bg-white relative overflow-hidden group">
-                    <div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-indigo-500 to-purple-600"></div>
-                    
-                    <div class="flex flex-col md:flex-row justify-between items-start mb-4 pl-4 gap-4">
-                        <div>
-                            <h3 class="text-2xl font-bold text-gray-800 mb-1">${anuncio.cargo}</h3>
-                            <p class="text-indigo-600 font-semibold text-sm uppercase tracking-wide">${anuncio.cliente}</p>
-                        </div>
-                        <span class="bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full uppercase self-start">Aberta</span>
-                    </div>
-                    
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6 pl-4 bg-gray-50 p-4 rounded-lg ml-4 mr-4 md:mr-0">
-                        <div>
-                            <p class="text-xs text-gray-500 uppercase font-bold">Local</p>
-                            <p class="text-gray-800">${anuncio.local}</p>
-                        </div>
-                        <div>
-                            <p class="text-xs text-gray-500 uppercase font-bold">Salário</p>
-                            <p class="text-gray-800">${anuncio.salario}</p>
-                        </div>
-                    </div>
-                    
-                    ${anuncio.requisitos ? `
-                    <div class="mb-4 pl-4 pr-4">
-                        <p class="text-sm font-bold text-gray-700 mb-1">Requisitos:</p>
-                        <p class="text-sm text-gray-600 line-clamp-3">${anuncio.requisitos}</p>
-                    </div>` : ''}
-
-                    <div class="pl-4 pr-4 mt-6">
-                        <a href="${FORMS_URL}" target="_blank" class="block w-full text-center bg-gray-900 text-white py-3 rounded-lg font-bold hover:bg-indigo-600 transition shadow-lg transform hover:-translate-y-1">
-                            Candidatar-se
-                        </a>
-                    </div>
-                </div>
-            `).join('');
+            // Renderiza a tabela com as vagas
+            let tableHTML = `
+                <table class="jobs-table">
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Cargo</th>
+                            <th>Local</th>
+                            <th>Salário</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody>`;
+            
+            anuncios.forEach(anuncio => {
+                tableHTML += `
+                    <tr>
+                        <td data-label="Cliente">${anuncio.cliente}</td>
+                        <td data-label="Cargo">${anuncio.cargo}</td>
+                        <td data-label="Local">${anuncio.local}</td>
+                        <td data-label="Salário">${anuncio.salario}</td>
+                        <td data-label="Ação">
+                            <a href="${FORMS_URL}" target="_blank" class="apply-btn">
+                                Candidatar-se
+                            </a>
+                        </td>
+                    </tr>`;
+            });
+            
+            tableHTML += `
+                    </tbody>
+                </table>`;
+            
+            container.innerHTML = tableHTML;
         }
 
         function mostrarErro(msg) {
-            // Em caso de erro, também mostramos o botão para garantir que o usuário consiga acessar o forms
             document.getElementById('anuncios-container').innerHTML = `
                 <div class="text-center py-8 bg-red-50 rounded-lg border border-red-200">
                     <p class="text-red-600 font-bold">Não foi possível carregar a lista de vagas</p>
                     <p class="text-sm text-gray-600 mt-2 mb-4">Mas nosso sistema de cadastro está online.</p>
-                    <a href="${FORMS_URL}" target="_blank" class="inline-block bg-indigo-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-indigo-700 transition">
-                        Acessar Formulário de Cadastro
-                    </a>
                     <p class="text-xs text-gray-400 mt-4">Detalhe técnico: ${msg}</p>
                 </div>`;
         }
