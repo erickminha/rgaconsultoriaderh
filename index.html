@@ -231,6 +231,7 @@
                     <a href="#servicos" class="nav-link text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Serviços</a>
                     <a href="#metodologia" class="nav-link text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Metodologia</a>
                     <a href="#sobre" class="nav-link text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Sobre</a>
+                    <a href="#oportunidades" class="nav-link text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Oportunidades</a>
                     <a href="#contato" class="nav-link text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Contato</a>
                 </div>
                 
@@ -250,6 +251,7 @@
                 <a href="#servicos" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Serviços</a>
                 <a href="#metodologia" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Metodologia</a>
                 <a href="#sobre" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Sobre</a>
+                <a href="#oportunidades" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Oportunidades</a>
                 <a href="#contato" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Contato</a>
             </div>
         </nav>
@@ -273,8 +275,8 @@
                     </p>
                     
                     <div class="flex flex-col sm:flex-row gap-4 justify-center mb-10">
-                        <a href="#contato" class="bg-white text-indigo-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-100 transition transform hover:scale-105 shadow-lg flex items-center justify-center">
-                            📊 Diagnóstico GRATUITO de RH
+                        <a href="#oportunidades" class="bg-white text-indigo-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-100 transition transform hover:scale-105 shadow-lg flex items-center justify-center">
+                            🚀 Oportunidades Disponíveis
                         </a>
                         <a href="https://wa.me/5592981522065" class="border-2 border-white text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-white hover:text-indigo-600 transition flex items-center justify-center">
                             <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -491,32 +493,7 @@
             </div>
         </section>
 
-        <section class="py-20 bg-gradient-to-br from-indigo-600 to-purple-600 text-white">
-            <div class="container mx-auto px-6">
-                <div class="max-w-4xl mx-auto bg-white/10 backdrop-blur-lg border border-white/20 rounded-3xl p-8 md:p-12">
-                    <div class="text-center mb-10">
-                        <span class="bg-white/20 text-white text-sm font-bold px-4 py-2 rounded-full uppercase tracking-wider">Case Real</span>
-                        <h3 class="text-3xl md:text-4xl font-bold mt-6 mb-4">Empresa do Setor de Serviços</h3>
-                        <p class="text-indigo-100 text-xl italic">"A RGA reduziu nosso turnover de 25% para 8% em apenas 6 meses."</p>
-                    </div>
-                    
-                    <div class="grid md:grid-cols-3 gap-8 border-t border-white/20 pt-8">
-                        <div class="text-center">
-                            <div class="text-4xl font-bold text-white mb-2">85%</div>
-                            <p class="text-sm text-indigo-200 uppercase tracking-wide font-medium">Aumento na Retenção</p>
-                        </div>
-                        <div class="text-center md:border-l md:border-r border-white/20">
-                            <div class="text-4xl font-bold text-white mb-2">aumento real de produtividade</div>
-                            <p class="text-sm text-indigo-200 uppercase tracking-wide font-medium">aceleração no faturamento</p>
-                        </div>
-                        <div class="text-center">
-                            <div class="text-4xl font-bold text-white mb-2">12</div>
-                            <p class="text-sm text-indigo-200 uppercase tracking-wide font-medium">Posições Estratégicas</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+
 
         <section id="sobre" class="py-24 bg-white" aria-labelledby="about-title">
             <div class="container mx-auto px-6">
@@ -568,6 +545,25 @@
                                     <span><strong>Garantia de qualidade:</strong> Reposição de candidatos em até 30 dias.</span>
                                 </li>
                             </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- SEÇÃO DE OPORTUNIDADES -->
+        <section id="oportunidades" class="py-24 bg-gray-50" aria-labelledby="opportunities-title">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto">
+                    <h2 id="opportunities-title" class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Oportunidades Abertas</h2>
+                    <p class="text-lg text-gray-600 mb-12">Confira as vagas disponíveis e envie seu currículo para nossa equipe.</p>
+                    
+                    <div id="vagas-container" class="space-y-6">
+                        <!-- As vagas serão carregadas aqui dinamicamente -->
+                        <div class="text-center py-8">
+                            <p class="text-gray-500">Carregando oportunidades...</p>
                         </div>
                     </div>
                 </div>
@@ -866,5 +862,153 @@
 
         document.querySelectorAll('.stat-card, .premium-card, .methodology-step, .fade-in').forEach(el => observer.observe(el));
     </script>
+
+    <!-- SCRIPT PARA CARREGAR VAGAS DINAMICAMENTE -->
+    <script>
+        // ID da planilha Google
+        const SHEET_ID = '2PACX-1vTc97DNJKoVJTNyaKqULT11iXOoIgXAlAfIpweQAuWi4wjvXVJH1EWoFpYHNWU2vU5gI4l8DUxdDLDe';
+        const FORMS_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSf7QR3UMlsnj3kpwwsyOv9-53mWzAn8w-dKWOsIIj3qi5-XYQ/viewform?usp=dialog';
+
+        // Função para buscar dados da planilha
+        async function carregarVagas() {
+            try {
+                // URL da API do Google Sheets (CSV format)
+                const url = `https://docs.google.com/spreadsheets/d/e/${SHEET_ID}/gviz/query?tqx=out:csv&gid=1431069986`;
+                
+                const response = await fetch(url);
+                const csv = await response.text();
+                
+                // Parse CSV
+                const linhas = csv.trim().split('\n');
+                const vagas = [];
+                
+                // Começar do índice 1 para pular header
+                for (let i = 1; i < linhas.length; i++) {
+                    const linha = linhas[i];
+                    
+                    // Parse CSV simples
+                    const valores = parseCSV(linha);
+                    
+                    if (valores.length > 16) { // Coluna Q é a 17ª (índice 16)
+                        const status = valores[16]?.trim().toLowerCase() || '';
+                        
+                        // Mostrar apenas vagas com status "ok"
+                        if (status === 'ok') {
+                            const vaga = {
+                                cliente: valores[1]?.trim() || '',
+                                cargo: valores[2]?.trim() || '',
+                                local: valores[3]?.trim() || '',
+                                requisitos: valores[4]?.trim() || '',
+                                atividades: valores[5]?.trim() || '',
+                                salario: valores[6]?.trim() || '',
+                            };
+                            
+                            // Apenas adicionar se tiver cargo
+                            if (vaga.cargo) {
+                                vagas.push(vaga);
+                            }
+                        }
+                    }
+                }
+                
+                // Renderizar vagas
+                renderizarVagas(vagas);
+                
+            } catch (erro) {
+                console.error('Erro ao carregar vagas:', erro);
+                document.getElementById('vagas-container').innerHTML = `
+                    <div class="text-center py-8">
+                        <p class="text-red-500">Erro ao carregar oportunidades. Tente novamente mais tarde.</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Função para fazer parse de CSV
+        function parseCSV(linha) {
+            const valores = [];
+            let valor = '';
+            let dentro_aspas = false;
+            
+            for (let i = 0; i < linha.length; i++) {
+                const char = linha[i];
+                
+                if (char === '"') {
+                    dentro_aspas = !dentro_aspas;
+                } else if (char === ',' && !dentro_aspas) {
+                    valores.push(valor.replace(/^"|"$/g, ''));
+                    valor = '';
+                } else {
+                    valor += char;
+                }
+            }
+            
+            valores.push(valor.replace(/^"|"$/g, ''));
+            return valores;
+        }
+
+        // Função para renderizar vagas
+        function renderizarVagas(vagas) {
+            const container = document.getElementById('vagas-container');
+            
+            if (vagas.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 bg-white rounded-lg">
+                        <p class="text-gray-600 text-lg">Nenhuma oportunidade aberta no momento.</p>
+                        <p class="text-gray-500 text-sm mt-2">Acompanhe nosso site para novas vagas!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = vagas.map((vaga, index) => `
+                <div class="premium-card p-8 rounded-lg border border-gray-200">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">${vaga.cargo}</h3>
+                            <p class="text-indigo-600 font-semibold">${vaga.cliente}</p>
+                        </div>
+                        <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">Aberta</span>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div>
+                            <p class="text-sm text-gray-600 font-semibold mb-1">📍 Local</p>
+                            <p class="text-gray-800">${vaga.local || 'Não especificado'}</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600 font-semibold mb-1">💰 Salário</p>
+                            <p class="text-gray-800">${vaga.salario || 'A combinar'}</p>
+                        </div>
+                    </div>
+                    
+                    ${vaga.atividades ? `
+                    <div class="mb-6">
+                        <p class="text-sm text-gray-600 font-semibold mb-2">📋 Atividades Principais</p>
+                        <p class="text-gray-700">${vaga.atividades}</p>
+                    </div>
+                    ` : ''}
+                    
+                    ${vaga.requisitos ? `
+                    <div class="mb-6">
+                        <p class="text-sm text-gray-600 font-semibold mb-2">✓ Requisitos</p>
+                        <p class="text-gray-700">${vaga.requisitos}</p>
+                    </div>
+                    ` : ''}
+                    
+                    <a href="${FORMS_URL}" target="_blank" rel="noopener noreferrer" class="inline-block bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-6 py-3 rounded-lg font-semibold hover:from-indigo-700 hover:to-purple-700 transition transform hover:scale-105">
+                        Enviar Currículo
+                    </a>
+                </div>
+            `).join('');
+        }
+
+        // Carregar vagas ao iniciar
+        document.addEventListener('DOMContentLoaded', carregarVagas);
+
+        // Recarregar vagas a cada 30 segundos (para atualizar automaticamente)
+        setInterval(carregarVagas, 30000);
+    </script>
+
 </body>
 </html>
