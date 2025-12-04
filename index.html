@@ -361,19 +361,19 @@
                         </p>
                         <ul class="space-y-3 text-gray-700">
                             <li class="flex items-start">
-                                <svg class="w-5 h-5 text-green-500 mr-2 mt=0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                                     <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
                                 </svg>
                                 <span>Mapeamento de perfil comportamental (DISC)</span>
                             </li>
                             <li class="flex items-start">
-                                <svg class="w-5 h-5 text-green-500 mr-2 mt=0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                                     <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
                                 </svg>
                                 <span>Assertividade na alocação do candidato</span>
                             </li>
                             <li class="flex items-start">
-                                <svg class="w-5 h-5 text-green-500 mr-2 mt=0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                                     <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
                                 </svg>
                                 <span><strong>Garantia de reposição de até 30 dias</strong></span>
@@ -393,19 +393,19 @@
                         </p>
                         <ul class="space-y-3 text-gray-700">
                             <li class="flex items-start">
-                                <svg class="w-5 h-5 text-green-500 mr-2 mt=0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                                     <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
                                 </svg>
                                 <span>Diagnóstico organizacional</span>
                             </li>
                             <li class="flex items-start">
-                                <svg class="w-5 h-5 text-green-500 mr-2 mt=0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                                     <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
                                 </svg>
                                 <span>Reestruturação de processos de RH</span>
                             </li>
                             <li class="flex items-start">
-                                <svg class="w-5 h-5 text-green-500 mr-2 mt=0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                                     <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
                                 </svg>
                                 <span>Desenvolvimento de políticas e procedimentos</span>
@@ -779,6 +779,23 @@
             });
         });
 
+        // Modal Logic
+        function toggleModal(modalID){
+            const modal = document.getElementById(modalID);
+            modal.classList.toggle('opacity-0');
+            modal.classList.toggle('pointer-events-none');
+            document.body.classList.toggle('modal-active');
+            const container = modal.querySelector('.modal-container');
+            container.classList.toggle('scale-95');
+            container.classList.toggle('scale-100');
+        }
+
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) toggleModal(this.id);
+            });
+        });
+
         // Cloudflare & Form Logic
         let turnstileToken = null;
         window.onTurnstileSuccess = function(token) {
@@ -843,24 +860,19 @@
         document.querySelectorAll('.stat-card, .premium-card, .methodology-step, .fade-in').forEach(el => observer.observe(el));
     </script>
 
-    <!-- SCRIPT CORRIGIDO COM SOLUÇÃO PARA CORS - ANÚNCIOS -->
     <script>
-        // Configurações
-        const SHEET_ID = '1R_rB-QIwNtkSGVgLFYOp6pVgR93RTSPosOFukSNxr8M';
-        const GID = '1431069986';
+        // URL da Planilha Publicada (CSV)
+        const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTc97DNJKoVJTNyaKqULT11iXOoIgXAlAfIpweQAuWi4wjvXVJH1EWoFpYHNWU2vU5gI4l8DUxdDLDe/pub?gid=1431069986&single=true&output=csv';
         const FORMS_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSf7QR3UMlsnj3kpwwsyOv9-53mWzAn8w-dKWOsIIj3qi5-XYQ/viewform?usp=dialog';
 
         async function carregarAnuncios() {
             try {
                 console.log('Iniciando carregamento de anúncios...');
                 
-                // 1. URL de Publicação (Mais estável que export)
-                const sheetUrl = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/pub?gid=${GID}&single=true&output=csv`;
+                // Usamos o Proxy 'allorigins' para contornar o bloqueio de segurança do navegador (CORS)
+                // O Google Sheets, mesmo publicado, bloqueia requisições diretas de outros sites via Javascript
+                const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(CSV_URL)}`;
                 
-                // 2. Proxy para evitar bloqueio CORS (O segredo da correção)
-                const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(sheetUrl)}`;
-                
-                // 3. Fetch simples (sem headers complexos que causam erro)
                 const response = await fetch(proxyUrl);
                 
                 if (!response.ok) throw new Error('Falha ao acessar planilha via proxy');
@@ -869,7 +881,7 @@
                 
                 // Validação básica se retornou HTML de erro do Google em vez de CSV
                 if(csv.includes("<!DOCTYPE html>") || csv.includes("<html")) {
-                    throw new Error('A planilha não está publicada na web. Vá em Arquivo > Compartilhar > Publicar na Web.');
+                    throw new Error('A planilha retornou erro. Verifique se o link de publicação CSV está correto.');
                 }
 
                 // Processamento do CSV
@@ -883,16 +895,14 @@
                     
                     const valores = parseCSVLinha(linha);
                     
-                    // Verifica se tem colunas suficientes (ajuste conforme necessidade)
+                    // Verifica se tem colunas suficientes
+                    // Indices assumidos: 1=Cliente, 2=Cargo, 3=Local, 4=Requisitos, 5=Atividades, 6=Salario, 16=Status
                     if (valores.length > 2) {
-                        // Mapeamento das Colunas (Ajuste os índices se a ordem mudou)
-                        // A=0, B=1, C=2, etc...
-                        // Supondo: B=Cliente, C=Cargo, D=Local, E=Requisitos, F=Atividades, G=Salario, Q=Status
-                        
-                        // Tenta pegar o status na coluna 16 (Q), se não existir, deixa passar se tiver cargo
+                        // Tenta pegar o status na coluna 16 (Q), se não existir ou estiver vazio, assume 'ok' se tiver cargo
                         const status = valores[16] ? valores[16].trim().toLowerCase() : 'ok'; 
                         const cargo = valores[2]?.trim();
 
+                        // Só mostra se tiver Cargo e o status for 'ok' (ou vazio)
                         if ((status === 'ok' || status === '') && cargo) {
                             anuncios.push({
                                 cliente: valores[1]?.trim() || 'Confidencial',
@@ -914,7 +924,7 @@
             }
         }
 
-        // Parse CSV robusto (lida com vírgulas dentro de aspas)
+        // Parse CSV robusto (lida com vírgulas dentro de aspas que o Excel/Google Sheets gera)
         function parseCSVLinha(text) {
             let p = '', row = [''], i = 0, r = 0, s = !0, l;
             for (l of text) {
@@ -925,34 +935,41 @@
                 else row[i] += l;
                 p = l;
             }
-            return row;
+            // Remove aspas extras do início e fim
+            return row.map(v => v.replace(/^"|"$/g, '').trim());
         }
 
         function renderizarAnuncios(anuncios) {
             const container = document.getElementById('anuncios-container');
             
+            // Se não houver anúncios, mostramos o estado vazio COM O BOTÃO
             if (anuncios.length === 0) {
                 container.innerHTML = `
-                    <div class="text-center py-12 bg-white rounded-lg border border-gray-200">
-                        <p class="text-gray-600 text-lg">Nenhuma vaga aberta no momento.</p>
-                        <a href="${FORMS_URL}" target="_blank" class="inline-block mt-4 text-indigo-600 font-bold hover:underline">Cadastrar no Banco de Talentos</a>
+                    <div class="text-center py-12 bg-white rounded-lg border border-gray-200 shadow-sm">
+                        <div class="text-4xl mb-4">📭</div>
+                        <p class="text-gray-700 font-medium text-lg">Nenhuma vaga aberta no momento.</p>
+                        <p class="text-gray-500 mt-2 text-sm">Mas você ainda pode deixar seu currículo em nosso banco de talentos!</p>
+                        <a href="${FORMS_URL}" target="_blank" class="inline-block mt-6 bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-8 py-3 rounded-lg font-bold hover:shadow-lg transition transform hover:-translate-y-1">
+                            Cadastrar Currículo no Banco de Talentos
+                        </a>
                     </div>`;
                 return;
             }
             
+            // Renderiza os cards das vagas
             container.innerHTML = anuncios.map(anuncio => `
                 <div class="premium-card p-8 rounded-xl border border-gray-200 hover:border-indigo-300 transition-all duration-300 card-hover bg-white relative overflow-hidden group">
                     <div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-indigo-500 to-purple-600"></div>
                     
-                    <div class="flex justify-between items-start mb-4 pl-4">
+                    <div class="flex flex-col md:flex-row justify-between items-start mb-4 pl-4 gap-4">
                         <div>
                             <h3 class="text-2xl font-bold text-gray-800 mb-1">${anuncio.cargo}</h3>
                             <p class="text-indigo-600 font-semibold text-sm uppercase tracking-wide">${anuncio.cliente}</p>
                         </div>
-                        <span class="bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Aberta</span>
+                        <span class="bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full uppercase self-start">Aberta</span>
                     </div>
                     
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6 pl-4 bg-gray-50 p-4 rounded-lg ml-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6 pl-4 bg-gray-50 p-4 rounded-lg ml-4 mr-4 md:mr-0">
                         <div>
                             <p class="text-xs text-gray-500 uppercase font-bold">Local</p>
                             <p class="text-gray-800">${anuncio.local}</p>
@@ -964,18 +981,12 @@
                     </div>
                     
                     ${anuncio.requisitos ? `
-                    <div class="mb-4 pl-4">
+                    <div class="mb-4 pl-4 pr-4">
                         <p class="text-sm font-bold text-gray-700 mb-1">Requisitos:</p>
                         <p class="text-sm text-gray-600 line-clamp-3">${anuncio.requisitos}</p>
                     </div>` : ''}
 
-                    ${anuncio.atividades ? `
-                    <div class="mb-4 pl-4">
-                        <p class="text-sm font-bold text-gray-700 mb-1">Atividades:</p>
-                        <p class="text-sm text-gray-600 line-clamp-3">${anuncio.atividades}</p>
-                    </div>` : ''}
-
-                    <div class="pl-4 mt-6">
+                    <div class="pl-4 pr-4 mt-6">
                         <a href="${FORMS_URL}" target="_blank" class="block w-full text-center bg-gray-900 text-white py-3 rounded-lg font-bold hover:bg-indigo-600 transition shadow-lg transform hover:-translate-y-1">
                             Candidatar-se
                         </a>
@@ -985,35 +996,20 @@
         }
 
         function mostrarErro(msg) {
+            // Em caso de erro, também mostramos o botão para garantir que o usuário consiga acessar o forms
             document.getElementById('anuncios-container').innerHTML = `
                 <div class="text-center py-8 bg-red-50 rounded-lg border border-red-200">
-                    <p class="text-red-600 font-bold">Erro ao carregar vagas</p>
-                    <p class="text-sm text-red-500 mt-2">${msg}</p>
-                    <p class="text-xs text-gray-500 mt-4">Verifique se a planilha está publicada na web.</p>
-                    <p class="text-xs text-gray-500">Arquivo > Compartilhar > Publicar na Web</p>
+                    <p class="text-red-600 font-bold">Não foi possível carregar a lista de vagas</p>
+                    <p class="text-sm text-gray-600 mt-2 mb-4">Mas nosso sistema de cadastro está online.</p>
+                    <a href="${FORMS_URL}" target="_blank" class="inline-block bg-indigo-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-indigo-700 transition">
+                        Acessar Formulário de Cadastro
+                    </a>
+                    <p class="text-xs text-gray-400 mt-4">Detalhe técnico: ${msg}</p>
                 </div>`;
         }
 
-        // Botão voltar ao topo
-        const backToTopBtn = document.getElementById('backToTop');
-        
-        window.addEventListener('scroll', () => {
-            if (window.pageYOffset > 300) {
-                backToTopBtn.classList.remove('hidden');
-            } else {
-                backToTopBtn.classList.add('hidden');
-            }
-        });
-        
-        backToTopBtn.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-
         // Inicia carregamento
         document.addEventListener('DOMContentLoaded', carregarAnuncios);
-        
-        // Atualizar anúncios a cada 5 minutos
-        setInterval(carregarAnuncios, 300000);
     </script>
 
     <button id="backToTop" class="fixed bottom-24 right-6 bg-gradient-to-r from-indigo-600 to-purple-600 text-white p-3 rounded-full shadow-lg hover:shadow-xl transition transform hover:scale-110 z-40 hidden" aria-label="Voltar ao topo">
