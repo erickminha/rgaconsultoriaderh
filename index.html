@@ -4,28 +4,51 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <title>RGA Consultoria de RH - Conectando Talentos | Manaus-AM</title>
-    <meta name="description" content="RGA Consultoria oferece soluções estratégicas em RH com foco em recrutamento e seleção por competências. +200 profissionais recolocados, +50 empresas atendidas. Atendemos no Norte, Centro-Oeste e Nordeste do Brasil.">
-    <meta name="keywords" content="consultoria rh, recursos humanos manaus, recrutamento por competências, seleção de talentos, treinamento, desenvolvimento de equipes, rga consultoria, disc, avaliação comportamental">
+    <title>Consultoria de RH para Empresas | RGA Consultoria</title>
+    <meta name="description" content="Recrutamento e seleção, estruturação de RH e desenvolvimento de equipes. Soluções personalizadas de gestão de pessoas para empresas em todo o Brasil.">
     <meta name="author" content="RGA Consultoria de RH">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://www.consultoriarga.com.br">
-    
+    <link rel="canonical" href="https://consultoriarga.com.br/">
+
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.consultoriarga.com.br">
-    <meta property="og:title" content="RGA Consultoria de RH - Conectando Talentos">
-    <meta property="og:description" content="Especialistas em recrutamento e seleção por competências. +200 profissionais recolocados, 95% de assertividade, garantia de 30 dias.">
-    <meta property="og:image" content="https://www.consultoriarga.com.br/logo.png">
+    <meta property="og:url" content="https://consultoriarga.com.br/">
+    <meta property="og:title" content="RGA | Sua parceira estratégica em RH">
+    <meta property="og:description" content="Recrutamento e seleção, estruturação de RH e desenvolvimento de equipes. Soluções personalizadas de gestão de pessoas para empresas em todo o Brasil.">
+    <meta property="og:site_name" content="RGA Consultoria">
     <meta property="og:locale" content="pt_BR">
-    
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://www.consultoriarga.com.br">
-    <meta property="twitter:title" content="RGA Consultoria de RH - Conectando Talentos">
-    <meta property="twitter:description" content="Especialistas em recrutamento e seleção por competências. +200 profissionais recolocados, 95% de assertividade.">
-    <meta property="twitter:image" content="https://www.consultoriarga.com.br/logo.png">
-    
+    <meta property="og:image" content="https://consultoriarga.com.br/og-rga.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Consultoria de RH para empresas, com o logotipo da RGA">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://consultoriarga.com.br/">
+    <meta name="twitter:title" content="RGA | Sua parceira estratégica em RH">
+    <meta name="twitter:description" content="Recrutamento e seleção, estruturação de RH e desenvolvimento de equipes. Soluções personalizadas de gestão de pessoas para empresas em todo o Brasil.">
+    <meta name="twitter:image" content="https://consultoriarga.com.br/og-rga.jpg">
+    <meta name="twitter:image:alt" content="Consultoria de RH para empresas, com o logotipo da RGA">
+
     <link rel="icon" type="image/png" href="logo.png">
-    
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "RGA Consultoria",
+        "legalName": "Instituto RGA de Desenvolvimento Humano Ltda",
+        "taxID": "55.534.852/0001-50",
+        "url": "https://consultoriarga.com.br/",
+        "logo": "https://consultoriarga.com.br/logo.png",
+        "telephone": "+5521978977392",
+        "description": "Recrutamento e seleção, estruturação de RH e desenvolvimento de equipes. Soluções personalizadas de gestão de pessoas para empresas em todo o Brasil.",
+        "areaServed": {
+            "@type": "Country",
+            "name": "Brasil"
+        }
+    }
+    </script>
+
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     
@@ -346,18 +369,60 @@
             background-color: #fee2e2;
             color: #991b1b;
         }
+
+        :focus-visible {
+            outline: 2px solid #1e1b4b;
+            outline-offset: 2px;
+            box-shadow: 0 0 0 2px #fff;
+        }
+
+        .skip-link {
+            position: fixed;
+            z-index: 60;
+            inset: 0.5rem auto auto 0.5rem;
+            max-width: calc(100% - 1rem);
+            padding: 0.75rem 1rem;
+            color: #1e1b4b;
+            background: #fff;
+            text-decoration: underline;
+        }
+
+        .skip-link:not(:focus) {
+            clip-path: inset(50%);
+        }
+
+        #main-content:focus-visible {
+            outline-offset: -4px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+
+            .fade-in {
+                opacity: 1;
+                transform: none;
+            }
+        }
     </style>
 </head>
 <body class="bg-gray-50">
-    <a href="#main-content" class="sr-only focus:not-sr-only text-blue-600 bg-white p-2 absolute z-50">Pular para o conteúdo principal</a>
+    <!-- Preserva a navegação nativa do link diante do listener compartilhado das âncoras. -->
+    <a href="#main-content" class="skip-link" onclick="event.stopImmediatePropagation()">Pular para o conteúdo principal</a>
     
     <header class="bg-white shadow-md fixed w-full top-0 z-50" role="banner">
         <nav class="container mx-auto px-6 py-4" role="navigation" aria-label="Navegação principal">
             <div class="flex justify-between items-center">
                 <a href="#inicio" class="flex items-center space-x-3" aria-label="Página inicial da RGA Consultoria">
-                    <img src="logo.png" alt="Logo da RGA Consultoria de Recursos Humanos" class="h-12 w-auto">
+                    <img src="logo.png" alt="Logo da RGA Consultoria de Recursos Humanos" width="828" height="778" class="h-12 w-auto">
                     <div>
-                        <h1 class="text-xl font-bold text-gray-800">RGA Consultoria</h1>
+                        <p class="text-xl font-bold text-gray-800">RGA Consultoria</p>
                         <p class="text-xs text-gray-500">Recursos Humanos</p>
                     </div>
                 </a>
@@ -393,7 +458,7 @@
         </nav>
     </header>
 
-    <main id="main-content">
+    <main id="main-content" tabindex="-1">
         
         <section id="inicio" class="gradient-bg text-white pt-32 pb-24" role="banner" aria-labelledby="hero-title">
             <div class="container mx-auto px-6">
@@ -817,7 +882,7 @@
             <div class="grid md:grid-cols-4 gap-12 mb-12">
                 <div class="md:col-span-2">
                     <div class="flex items-center space-x-3 mb-6">
-                        <img src="logo.png" alt="Logo da RGA Consultoria" class="h-12 w-auto">
+                        <img src="logo.png" alt="Logo da RGA Consultoria" width="828" height="778" loading="lazy" class="h-12 w-auto">
                         <div>
                             <h3 class="text-xl font-bold">RGA Consultoria</h3>
                             <p class="text-sm text-gray-400">Recursos Humanos</p>
@@ -855,8 +920,6 @@
                 <div class="flex flex-col md:flex-row justify-between items-center text-gray-400 text-sm">
                     <p>&copy; 2024 RGA Consultoria de RH. Todos os direitos reservados.</p>
                     <div class="flex space-x-6 mt-4 md:mt-0">
-                        <a href="#" class="hover:text-white transition">Privacidade</a>
-                        <a href="#" class="hover:text-white transition">Termos</a>
                     </div>
                 </div>
             </div>
