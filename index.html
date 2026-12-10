@@ -50,7 +50,7 @@
     </script>
 
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <script id="turnstile-api" src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
     
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
@@ -793,9 +793,9 @@
         <section id="contato" class="py-24 bg-white" aria-labelledby="contact-title">
             <div class="container mx-auto px-6">
                 <div class="text-center mb-16">
-                    <h2 id="contact-title" class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Solicite seu Diagnóstico</h2>
+                    <h2 id="contact-title" class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Como podemos ajudar sua empresa?</h2>
                     <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-                        Preencha o formulário e receba um contato em até 24h.
+                        Conte o que sua empresa precisa para contratar, estruturar ou desenvolver sua equipe.
                     </p>
                 </div>
                 
@@ -847,70 +847,68 @@
                     
                     <div class="bg-gray-50 p-8 rounded-2xl">
                         <form id="contactForm" action="https://formspree.io/f/mnngbjkg" method="POST" class="space-y-6">
-                            <div class="honeypot">
-                                <label for="website">Website (deixe em branco):</label>
-                                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                            <div class="honeypot" aria-hidden="true">
+                                <label for="contact-gotcha">Website (deixe em branco)</label>
+                                <input type="text" id="contact-gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
                             </div>
-                            
-                            <input type="hidden" id="cf-turnstile-response" name="cf-turnstile-response" value="">
-                            
+                            <input type="hidden" id="contact-turnstile-response" name="cf-turnstile-response">
+
                             <div class="grid md:grid-cols-2 gap-6">
                                 <div>
-                                    <label class="block text-sm font-medium text-gray-700 mb-2">Nome *</label>
-                                    <input type="text" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
+                                    <label for="contact-name" class="block text-sm font-medium text-gray-700 mb-2">Nome *</label>
+                                    <input type="text" id="contact-name" name="name" autocomplete="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-medium text-gray-700 mb-2">Empresa</label>
-                                    <input type="text" name="company" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
+                                    <label for="contact-company" class="block text-sm font-medium text-gray-700 mb-2">Empresa *</label>
+                                    <input type="text" id="contact-company" name="company" autocomplete="organization" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
                                 </div>
                             </div>
-                            
+
                             <div class="grid md:grid-cols-2 gap-6">
                                 <div>
-                                    <label class="block text-sm font-medium text-gray-700 mb-2">E-mail *</label>
-                                    <input type="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
+                                    <label for="contact-phone" class="block text-sm font-medium text-gray-700 mb-2">Telefone ou WhatsApp *</label>
+                                    <input type="tel" id="contact-phone" name="phone" autocomplete="tel" inputmode="tel" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-medium text-gray-700 mb-2">WhatsApp</label>
-                                    <input type="tel" name="phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition" placeholder="(21) 99999-9999">
+                                    <label for="contact-email" class="block text-sm font-medium text-gray-700 mb-2">E-mail (opcional)</label>
+                                    <input type="email" id="contact-email" name="email" autocomplete="email" inputmode="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
                                 </div>
                             </div>
-                            
-                            <div class="grid md:grid-cols-2 gap-6">
-                                <div>
-                                    <label class="block text-sm font-medium text-gray-700 mb-2">Maior Desafio *</label>
-                                    <select name="challenge" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent bg-white">
-                                        <option value="">Selecione...</option>
-                                        <option value="turnover">Turnover Alto</option>
-                                        <option value="tempo">Tempo de Contratação</option>
-                                        <option value="qualidade">Qualidade dos Candidatos</option>
-                                        <option value="cultura">Alinhamento Cultural</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label class="block text-sm font-medium text-gray-700 mb-2">Urgência *</label>
-                                    <select name="urgency" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent bg-white">
-                                        <option value="">Selecione...</option>
-                                        <option value="imediata">Imediata (1-2 semanas)</option>
-                                        <option value="30dias">Próximos 30 dias</option>
-                                        <option value="60dias">Próximos 60 dias</option>
-                                        <option value="planejamento">Apenas planejamento</option>
-                                    </select>
-                                </div>
-                            </div>
-                            
+
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-2">Mensagem *</label>
-                                <textarea name="message" rows="4" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition" placeholder="Conte-nos sobre suas necessidades..."></textarea>
+                                <label for="contact-challenge" class="block text-sm font-medium text-gray-700 mb-2">Em que podemos ajudar? *</label>
+                                <select id="contact-challenge" name="challenge" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent bg-white">
+                                    <option value="" disabled selected>Selecione uma opção</option>
+                                    <option value="recrutamento">Recrutamento e seleção</option>
+                                    <option value="estruturacao">Estruturação de RH</option>
+                                    <option value="desenvolvimento">Desenvolvimento de equipes</option>
+                                    <option value="parceria-mensal">Parceria mensal</option>
+                                    <option value="orientacao">Orientação sobre a necessidade da empresa</option>
+                                </select>
                             </div>
-                            
-                            <div class="cf-turnstile" data-sitekey="0x4AAAAAAB5deTQyj8cB4syY" data-callback="onTurnstileSuccess"></div>
-                            
-                            <div id="form-status" class="hidden p-4 rounded-lg text-center" role="status" aria-live="polite"></div>
-                            
+
+                            <div>
+                                <label for="contact-message" class="block text-sm font-medium text-gray-700 mb-2">Mensagem (opcional)</label>
+                                <textarea id="contact-message" name="message" rows="4" aria-describedby="contact-purpose" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"></textarea>
+                            </div>
+
+                            <p id="contact-purpose" class="text-sm text-gray-600">Usamos os dados para responder à sua solicitação empresarial. Evite incluir dados sensíveis ou de terceiros.</p>
+
+                            <div>
+                                <div id="contact-turnstile" data-sitekey="0x4AAAAAAB5deTQyj8cB4syY"></div>
+                                <p id="contact-captcha-status" class="text-sm text-gray-700" role="status" aria-live="polite"></p>
+                                <button type="button" id="contact-captcha-retry" hidden class="mt-2 text-sm font-semibold text-indigo-700 underline">Tentar verificação novamente</button>
+                            </div>
+
+                            <p id="form-status" class="text-sm font-medium text-gray-800" role="status" aria-live="polite"></p>
+
                             <button type="submit" id="submit-btn" disabled class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-4 px-6 rounded-lg font-semibold hover:from-indigo-700 hover:to-purple-700 transition transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg">
-                                Quero fortalecer minha equipe
+                                Solicitar atendimento empresarial
                             </button>
+
+                            <p class="text-center text-sm">
+                                <a id="contact-whatsapp" href="https://wa.me/5521978977392" class="font-semibold text-indigo-700 underline">Falar com a RGA pelo WhatsApp</a>
+                            </p>
                         </form>
                     </div>
                 </div>
@@ -1022,56 +1020,149 @@
         });
 
         // Cloudflare & Form Logic
-        let turnstileToken = null;
-        window.onTurnstileSuccess = function(token) {
-            turnstileToken = token;
-            document.getElementById('cf-turnstile-response').value = token;
-            document.getElementById('submit-btn').disabled = false;
-        };
+        {
+            const form = document.getElementById('contactForm');
+            const submit = document.getElementById('submit-btn');
+            const submitLabel = submit.textContent.trim();
+            const formStatus = document.getElementById('form-status');
+            const captchaStatus = document.getElementById('contact-captcha-status');
+            const retry = document.getElementById('contact-captcha-retry');
+            const captcha = document.getElementById('contact-turnstile');
+            const responseField = document.getElementById('contact-turnstile-response');
+            const turnstileScript = document.getElementById('turnstile-api');
 
-        const form = document.getElementById('contactForm');
-        const statusDiv = document.getElementById('form-status');
+            let sending = false;
+            let widgetId = null;
+            let challengeVersion = 0;
+            let captchaTimer;
 
-        form.addEventListener("submit", async function(event) {
-            event.preventDefault();
-            
-            if (!turnstileToken) {
-                statusDiv.innerHTML = "❌ Valide o captcha de segurança.";
-                statusDiv.className = "text-red-700 bg-red-50 p-4 rounded-lg border border-red-200 text-center";
-                statusDiv.classList.remove('hidden');
-                return;
+            function updateSubmit() {
+                submit.disabled = sending || !responseField.value;
             }
 
-            const btn = document.getElementById('submit-btn');
-            const originalText = btn.innerText;
-            btn.disabled = true;
-            btn.innerText = "Enviando...";
+            function invalidateChallenge() {
+                challengeVersion += 1;
+                responseField.value = '';
+                clearTimeout(captchaTimer);
+                updateSubmit();
+            }
 
-            const data = new FormData(form);
+            function showCaptchaIssue(message) {
+                captchaStatus.textContent = message;
+                retry.hidden = !window.turnstile;
+            }
 
-            try {
-                const response = await fetch(form.action, {
-                    method: form.method,
-                    body: data,
-                    headers: { 'Accept': 'application/json' }
-                });
+            function renderCaptcha() {
+                invalidateChallenge();
+                retry.hidden = true;
+                captchaStatus.textContent = 'Aguardando a verificação de segurança.';
+                const version = challengeVersion;
 
-                if (response.ok) {
-                    statusDiv.innerHTML = "✅ Recebemos sua solicitação! Entraremos em contato em breve.";
-                    statusDiv.className = "text-green-700 bg-green-50 p-4 rounded-lg border border-green-200 text-center";
-                    form.reset();
-                    if(window.turnstile) window.turnstile.reset();
-                } else {
-                    throw new Error('Erro no envio');
+                function onCaptchaIssue(message) {
+                    if (version === challengeVersion) {
+                        invalidateChallenge();
+                        showCaptchaIssue(message);
+                    }
+                    return true;
                 }
-            } catch (error) {
-                statusDiv.innerHTML = "❌ Erro ao enviar. Tente novamente ou chame no WhatsApp.";
-                statusDiv.className = "text-red-700 bg-red-50 p-4 rounded-lg border border-red-200 text-center";
-                btn.disabled = false;
-                btn.innerText = originalText;
+
+                captchaTimer = setTimeout(() => {
+                    showCaptchaIssue('A verificação está demorando. Você pode tentar novamente ou usar o WhatsApp.');
+                }, 30000);
+
+                try {
+                    if (widgetId !== null) {
+                        window.turnstile.remove(widgetId);
+                        widgetId = null;
+                    }
+                    // Cada widget tem callbacks próprios para ignorar respostas de um desafio anterior.
+                    widgetId = window.turnstile.render(captcha, {
+                        sitekey: captcha.dataset.sitekey,
+                        size: 'compact',
+                        'response-field': false,
+                        retry: 'never',
+                        'refresh-expired': 'never',
+                        'refresh-timeout': 'never',
+                        callback(token) {
+                            if (version !== challengeVersion) return;
+                            if (!token) {
+                                onCaptchaIssue('Verificação incompleta. Tente novamente ou use o WhatsApp.');
+                                return;
+                            }
+                            clearTimeout(captchaTimer);
+                            responseField.value = token;
+                            captchaStatus.textContent = '';
+                            retry.hidden = true;
+                            updateSubmit();
+                        },
+                        'expired-callback': () => onCaptchaIssue('A verificação expirou. Tente novamente ou use o WhatsApp.'),
+                        'error-callback': () => onCaptchaIssue('Falha na verificação. Tente novamente ou use o WhatsApp.'),
+                        'timeout-callback': () => onCaptchaIssue('O tempo da verificação terminou. Tente novamente ou use o WhatsApp.')
+                    });
+                } catch {
+                    onCaptchaIssue('A verificação está indisponível. Tente novamente ou use o WhatsApp.');
+                }
             }
-            statusDiv.classList.remove('hidden');
-        });
+
+            function onTurnstileUnavailable() {
+                clearTimeout(captchaTimer);
+                showCaptchaIssue('A verificação está indisponível. Recarregue a página ou use o WhatsApp.');
+            }
+
+            // O script defer executa depois que os listeners abaixo estiverem prontos.
+            captchaStatus.textContent = 'Carregando a verificação de segurança.';
+            captchaTimer = setTimeout(onTurnstileUnavailable, 10000);
+            turnstileScript.addEventListener('load', () => {
+                if (window.turnstile) renderCaptcha();
+                else onTurnstileUnavailable();
+            });
+            turnstileScript.addEventListener('error', onTurnstileUnavailable);
+            retry.addEventListener('click', renderCaptcha);
+
+            form.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                if (sending) return;
+                if (!responseField.value) {
+                    formStatus.textContent = 'Conclua a verificação de segurança ou use o WhatsApp.';
+                    return;
+                }
+
+                sending = true;
+                submit.disabled = true;
+                submit.textContent = 'Enviando...';
+                formStatus.textContent = 'Enviando sua solicitação.';
+                retry.hidden = true;
+
+                const controller = new AbortController();
+                const requestTimeout = setTimeout(() => controller.abort(), 20000);
+                try {
+                    const data = new FormData(form);
+                    invalidateChallenge();
+                    if (!data.get('email').trim()) data.delete('email');
+
+                    const response = await fetch(form.action, {
+                        method: form.method,
+                        body: data,
+                        headers: { Accept: 'application/json' },
+                        signal: controller.signal
+                    });
+
+                    if (response.ok) {
+                        form.reset();
+                        formStatus.textContent = 'Recebemos sua solicitação. A RGA entrará em contato.';
+                    } else {
+                        formStatus.textContent = 'O envio não foi aceito. Tente novamente ou fale com a RGA pelo WhatsApp.';
+                    }
+                } catch {
+                    formStatus.textContent = 'Não foi possível confirmar o envio. Fale com a RGA pelo WhatsApp ou tente novamente.';
+                } finally {
+                    clearTimeout(requestTimeout);
+                    submit.textContent = submitLabel;
+                    sending = false;
+                    renderCaptcha();
+                }
+            });
+        }
 
         // Animations
         const observer = new IntersectionObserver((entries) => {
