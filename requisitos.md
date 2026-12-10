@@ -1,134 +1,20 @@
-# Requisitos do Site RGA Consultoria de RH
+# Requisitos do site RGA Consultoria de RH
 
-## Conteúdo Original a Preservar
+## Contratos vigentes na base auditada
 
-### Serviços (do site original)
-1. Recrutamento & Seleção
-2. Treinamento & Desenvolvimento
-3. Consultoria em RH
-4. Folha de Pagamento (REMOVER)
-5. Compliance Trabalhista (REMOVER)
-6. Clima Organizacional
+- Servir a home e o logo como arquivos estáticos. Manter HTML, CSS e JavaScript do navegador e publicação sem build obrigatório no host.
+- Separar contato comercial de candidatura. Preservar `(21) 97897-7392`, `tel:+5521978977392` e WhatsApp `5521978977392`.
+- Preservar o POST para `https://formspree.io/f/mnngbjkg`, o fluxo de token do Turnstile e o link para WhatsApp como alternativa. Revisar o fluxo com mocks antes de qualquer teste real previamente autorizado.
+- Preservar a aba `site` e o contrato de campos da planilha, incluindo `SITE` com status `OK`. Manter o Google Forms de candidatura e os estados de carregamento, lista, vazio e erro.
+- Manter navegação interna, skip link, rótulos do formulário, nomes acessíveis e foco verificável por teclado. Validar desktop e larguras de 320, 360, 390 e 768 px.
+- Conferir canonical, metadados de compartilhamento e imagem após a integração. A base contém Open Graph, Twitter Card e links de Privacidade e Termos que ainda aguardam destino. JSON-LD, páginas separadas e sitemap devem ser avaliados conforme os PRs dos respectivos épicos.
 
-### Novos Dados e Métricas
-- +200 profissionais recolocados
-- +150 empresas atendidas
-- Atendimento no Norte, Centro-Oeste e Nordeste do Brasil
-- Nível de assertividade das recolocações: ALTO (95%)
-- Garantia de reposição de candidatos de até 30 dias
-- Atendimento da demanda em até 7 dias
+## Conteúdo e governança
 
-### Metodologia de Recrutamento por Competências
-**Baseado no portfólio:**
-- Assertividade: Alinhamento de competências para alocação de candidato
-- Avaliação Psicológica e Comportamental: Aplicação de teste DISC para mapear perfil dos candidatos
-- Antecedentes e referências: Consulta sobre a veracidade das informações do candidato, garantindo a segurança e confiabilidade
+A comunicação comercial deve descrever como a RGA ajuda empresas a contratar, estruturar e desenvolver equipes. O responsável deve validar portfólio, cobertura, canais e dados institucionais. Alegações sobre resultados, prazos, garantias e endereço exigem comprovação e revisão pelo responsável editorial. A base ainda contém alegações que precisam dessa revisão.
 
-**Diferenciais:**
-- Especialistas em recrutamento por competências
-- Atendimento online em todo Brasil
-- Personalização de acordo com o cliente
-- Escopo bem definido
-- Suporte próximo e personalizado
-- Opção de exclusividade por segmento
+A Onda 1 documenta o estado atual e oferece verificações locais. A publicação depende de aprovação explícita, revisão do diff, versão de recuperação identificada e confirmação do provedor. Consulte o [diagnóstico](docs/epicos/epico-06.md) e a [homologação](docs/homologacao.md).
 
-### Informações da Empresa
-- Nome: Instituto RGA de Desenvolvimento Humano Ltda
-- CNPJ: 55.534.852/0001-50
-- Endereço: R. das Águias, 960 - São Lázaro, Manaus - AM, 69073-140
-- Telefone: (21) 97897-7392
-- E-mail: oportunidades@consultoriarga.com.br
-- Instagram: @rgaconsultoriaderh
-- WhatsApp: https://wa.me/5521978977392
+## Evolução prevista
 
-### Slogan Melhorado
-Original: "Transformando pessoas em resultados"
-Novo: "Conectando Talentos, Construindo Futuros"
-
-## Melhorias Técnicas Implementadas
-
-### Acessibilidade (A11y)
-- [x] alt em todas as imagens
-- [x] aria-* nos controles
-- [x] role onde faz sentido
-- [x] Link "pular para o conteúdo" (skip link)
-- [x] Foco visível ao navegar por teclado
-- [x] Labels explícitos nos inputs
-
-### Formulário
-- [x] Validação front-end
-- [x] Integração com Formspree: https://formspree.io/f/mnngbjkg
-- [x] Proteção contra spam: honeypot
-- [x] Campos com tipos corretos (email, tel)
-- [x] Autocomplete configurado
-
-### SEO
-- [x] Meta tags Open Graph
-- [x] Meta tags Twitter Card
-- [x] meta robots, canonical
-- [x] Schema.org JSON-LD
-
-### UX/UI
-- [x] Botão flutuante do WhatsApp
-- [x] Design responsivo
-- [x] Animações suaves
-- [x] Navegação intuitiva
-
-### Dados Legais
-- [x] Links para Política de Privacidade, Termos de Uso, LGPD
-- [x] CNPJ no footer
-- [x] Razão social completa
-
-## Estrutura do Site
-
-1. **Header**
-   - Logo
-   - Menu de navegação
-   - CTA "Fale Conosco"
-
-2. **Hero Section**
-   - Slogan principal
-   - Subtítulo
-   - CTAs principais
-
-3. **Estatísticas**
-   - +200 profissionais recolocados
-   - +150 empresas atendidas
-   - 95% de assertividade
-   - 7 dias para atendimento
-
-4. **Serviços**
-   - Recrutamento e Seleção por Competências (DESTAQUE)
-   - Treinamento e Desenvolvimento
-   - Consultoria em RH
-   - Clima Organizacional
-
-5. **Metodologia**
-   - Seção detalhada sobre recrutamento por competências
-   - DISC
-   - Processo completo
-
-6. **Diferenciais**
-   - Garantia de 30 dias
-   - Atendimento em 7 dias
-   - Cobertura geográfica
-   - Especialização
-
-7. **Sobre**
-   - Quem somos
-   - Visão e Missão
-   - Atuação nacional
-
-8. **Contato**
-   - Formulário integrado com Formspree
-   - Informações de contato
-   - Mapa (opcional)
-
-9. **Footer**
-   - Logo
-   - Links rápidos
-   - Redes sociais
-   - Dados legais
-   - CNPJ
-
-10. **Botão Flutuante WhatsApp**
+Depois de integrar e homologar 01–05, usar a base resultante para planejar CSS estático, otimização de fontes e logo e separação incremental dos scripts. A geração de CSS ocorre no ambiente de desenvolvimento e o artefato será versionado. O [plano da Onda 2](docs/arquitetura-onda-2.md) detalha critérios, dependências e reversão.
