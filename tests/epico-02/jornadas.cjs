@@ -8,7 +8,7 @@ const tailwind = readFileSync(process.env.RGA_TAILWIND_FILE);
 const base = execFileSync('git', ['show', '15becdbfbbf471f815ba2c031ef184ce168ee5ac:index.html']);
 const openSheet = 'https://opensheet.elk.sh/1n_HcXTihF3XmB9Hjvz6qT-b89adjTqaFidksHzgleR0/site';
 const forms = 'https://docs.google.com/forms/d/e/1FAIpQLSf7QR3UMlsnj3kpwwsyOv9-53mWzAn8w-dKWOsIIj3qi5-XYQ/viewform?usp=dialog';
-const whatsappMessage = 'Oi Rayane! Quero contratar sem errar e saber se ainda tem espaço na agenda desta semana.';
+const whatsappMessage = 'Oi! Quero entender como a RGA pode ajudar minha empresa a contratar melhor.';
 const fixture = [{
     SITE: ' ok ',
     Cliente: '<img src=x onerror="window.rgaInjected=1">',
@@ -129,7 +129,7 @@ async function run() {
                 assert.equal(await menu.isVisible(), false);
             }
 
-            const business = page.locator('header').getByRole('link', { name: 'Ver agenda desta semana' });
+            const business = page.locator('header').getByRole('link', { name: 'Falar sobre minha contratação' });
             if (mobileMenu) await business.tap();
             else await business.click();
             assert.equal(new URL(page.url()).hash, '#contato');
