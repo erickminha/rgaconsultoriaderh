@@ -271,10 +271,11 @@ test('script de captcha e OpenSheet indisponíveis preservam home e WhatsApp', a
 for (const width of [320, 360, 390, 768]) {
     test(`formulário, âncora, vagas e navegação a ${width}px`, async t => {
         const { page, form, submit, waitText, posts } = await setup(t, { width });
+        await page.locator('#atualizar-vagas').click();
         await waitText(page.locator('#anuncios-container'), 'Vaga simulada');
         const apply = page.locator('#anuncios-container').getByRole('link', { name: 'Candidate-se' });
         assert.match(await apply.getAttribute('href'), /^https:\/\/docs\.google\.com\/forms\//);
-        if (width < 768) {
+        if (width < 1024) {
             const menu = page.locator('#menuBtn');
             await menu.click();
             assert.equal(await menu.getAttribute('aria-expanded'), 'true');

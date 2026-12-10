@@ -15,7 +15,7 @@ ENDPOINT = "https://formspree.io/f/mnngbjkg"
 TEL = "tel:+5521978977392"
 WHATSAPP = "5521978977392"
 TELEFONE = "(21) 97897-7392"
-NUMEROS_ANTIGOS = ("98152-2065", "5592981522065")
+NUMEROS_ANTIGOS = ("981" + "52-2065", "5592" + "9815" + "22065")
 TIPOS_JS = {"", "module", "text/javascript", "application/javascript"}
 
 

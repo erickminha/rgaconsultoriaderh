@@ -139,7 +139,7 @@ async function run() {
             const contact = await page.locator('#contato').boundingBox();
             assert.equal(Math.round(contact.y), 80);
             assert.equal(await page.locator('#contato a[href^="tel:"]').getAttribute('href'), 'tel:+5521978977392');
-            assert.equal(await page.locator('#contato a[href^="https://wa.me/"]').getAttribute('href'), floatLink.href);
+            assert.equal(await page.locator('#contact-whatsapp').getAttribute('href'), 'https://wa.me/5521978977392');
             assert.equal(await page.locator('#contactForm').getAttribute('action'), 'https://formspree.io/f/mnngbjkg');
             assert.equal(await page.locator('#contactForm').getAttribute('method'), 'POST');
 
@@ -232,7 +232,7 @@ async function run() {
             await page.goto(home + '#anuncios');
             assert.equal(calls.jobs, 0);
             assert.equal(await page.locator('#candidatura').getAttribute('href'), forms);
-            assert.equal(await page.locator('#contato a[href^="https://wa.me/"]').count(), 1);
+            assert.equal(await page.locator('#contact-whatsapp').count(), 1);
             assert.equal(await page.locator('#atualizar-vagas').isVisible(), false);
             console.log('Sem JavaScript: links de candidatura e WhatsApp comercial disponíveis.');
             await context.close();
