@@ -36,10 +36,10 @@
 - Nome: Instituto RGA de Desenvolvimento Humano Ltda
 - CNPJ: 55.534.852/0001-50
 - Endereço: R. das Águias, 960 - São Lázaro, Manaus - AM, 69073-140
-- Telefone: (92) 98152-2065
+- Telefone: (21) 97897-7392
 - E-mail: oportunidades@consultoriarga.com.br
 - Instagram: @rgaconsultoriaderh
-- WhatsApp: https://wa.me/5592981522065
+- WhatsApp: https://wa.me/5521978977392
 
 ### Slogan Melhorado
 Original: "Transformando pessoas em resultados"
