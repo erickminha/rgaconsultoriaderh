@@ -206,11 +206,62 @@
         }
         
         html {
-            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
         }
-        
-        section {
-            scroll-margin-top: 80px;
+
+        @media (prefers-reduced-motion: no-preference) {
+            html {
+                scroll-behavior: smooth;
+            }
+        }
+
+        #menuBtn {
+            min-width: 44px;
+            min-height: 44px;
+        }
+
+        #mobileMenu {
+            max-height: calc(100dvh - 80px);
+            overflow-y: auto;
+        }
+
+        #mobileMenu a, #contato .contact-channel {
+            display: flex;
+            align-items: center;
+            min-height: 44px;
+        }
+
+        #floatingWhatsapp {
+            position: fixed;
+            bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+            right: calc(1rem + env(safe-area-inset-right, 0px));
+            min-height: 44px;
+            background-color: #166534;
+        }
+
+        #floatingWhatsapp:not([hidden]) {
+            display: inline-flex;
+        }
+
+        #floatingWhatsapp:hover {
+            background-color: #14532d;
+        }
+
+        #anuncios .jobs-table td {
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 768px) {
+            #anuncios .jobs-table td {
+                padding-left: 16px;
+            }
+
+            #anuncios .jobs-table td::before {
+                position: static;
+                display: block;
+                width: auto;
+                margin-bottom: 0.25rem;
+            }
         }
         
         /* Honeypot spam protection */
@@ -416,8 +467,8 @@
     <!-- Preserva a navegação nativa do link diante do listener compartilhado das âncoras. -->
     <a href="#main-content" class="skip-link" onclick="event.stopImmediatePropagation()">Pular para o conteúdo principal</a>
     
-    <header class="bg-white shadow-md fixed w-full top-0 z-50" role="banner">
-        <nav class="container mx-auto px-6 py-4" role="navigation" aria-label="Navegação principal">
+    <header class="bg-white shadow-md fixed w-full top-0 z-40" role="banner">
+        <nav class="container mx-auto px-4 py-2 lg:px-6 lg:py-3" role="navigation" aria-label="Navegação principal">
             <div class="flex justify-between items-center">
                 <a href="#inicio" class="flex items-center space-x-3" aria-label="Página inicial da RGA Consultoria">
                     <img src="logo.png" alt="Logo da RGA Consultoria de Recursos Humanos" width="828" height="778" class="h-12 w-auto">
@@ -427,33 +478,29 @@
                     </div>
                 </a>
                 
-                <div class="hidden md:flex space-x-8" role="menubar">
-                    <a href="#inicio" class="nav-link text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Início</a>
-                    <a href="#servicos" class="nav-link text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Serviços</a>
-                    <a href="#metodologia" class="nav-link text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Metodologia</a>
-                    <a href="#sobre" class="nav-link text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Sobre</a>
-                    <a href="#anuncios" class="nav-link text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Anúncios</a>
-                    <a href="#contato" class="nav-link text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Contato</a>
+                <div class="hidden lg:flex items-center gap-4 xl:gap-8">
+                    <a href="#inicio" class="nav-link text-gray-700 hover:text-indigo-600 font-medium">Início</a>
+                    <a href="#servicos" class="nav-link text-gray-700 hover:text-indigo-600 font-medium">Serviços</a>
+                    <a href="#metodologia" class="nav-link text-gray-700 hover:text-indigo-600 font-medium">Metodologia</a>
+                    <a href="#sobre" class="nav-link text-gray-700 hover:text-indigo-600 font-medium">Sobre</a>
+                    <a href="#contato" class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-4 py-3 rounded-lg font-semibold hover:from-indigo-700 hover:to-purple-700">Fale com um consultor</a>
+                    <a href="#anuncios" class="text-sm text-gray-600 underline hover:text-indigo-600">Estou procurando emprego</a>
                 </div>
-                
-                <a href="#contato" class="hidden md:block bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-6 py-2.5 rounded-lg font-semibold hover:from-indigo-700 hover:to-purple-700 transition transform hover:scale-105" aria-label="Ir para seção de contato">
-                    Fale Conosco
-                </a>
-                
-                <button id="menuBtn" class="md:hidden text-gray-700 p-2" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobileMenu">
+
+                <button id="menuBtn" type="button" hidden class="lg:hidden text-gray-700 p-2" aria-label="Menu de navegação" aria-expanded="false" aria-controls="mobileMenu">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                     </svg>
                 </button>
             </div>
-            
-            <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4 border-t border-gray-100 pt-4" role="menu" aria-labelledby="menuBtn">
-                <a href="#inicio" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Início</a>
-                <a href="#servicos" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Serviços</a>
-                <a href="#metodologia" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Metodologia</a>
-                <a href="#sobre" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Sobre</a>
-                <a href="#anuncios" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Anúncios</a>
-                <a href="#contato" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Contato</a>
+
+            <div id="mobileMenu" hidden class="lg:hidden mt-2 pb-2 border-t border-gray-100 pt-2">
+                <a href="#inicio" class="px-2 text-gray-700 hover:text-indigo-600 font-medium">Início</a>
+                <a href="#servicos" class="px-2 text-gray-700 hover:text-indigo-600 font-medium">Serviços</a>
+                <a href="#metodologia" class="px-2 text-gray-700 hover:text-indigo-600 font-medium">Metodologia</a>
+                <a href="#sobre" class="px-2 text-gray-700 hover:text-indigo-600 font-medium">Sobre</a>
+                <a href="#contato" class="px-2 text-indigo-700 font-semibold">Fale com um consultor</a>
+                <a href="#anuncios" class="px-2 text-sm text-gray-600 underline hover:text-indigo-600">Estou procurando emprego</a>
             </div>
         </nav>
     </header>
@@ -712,24 +759,6 @@
             </div>
         </section>
 
-        <section id="anuncios" class="py-24 bg-gray-50" aria-labelledby="anuncios-title">
-            <div class="container mx-auto px-6">
-                <div class="text-center mb-16">
-                    <h2 id="anuncios-title" class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Anúncios de Vagas</h2>
-                    <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-                        Confira as oportunidades disponíveis e candidate-se para fazer parte das melhores empresas.
-                    </p>
-                </div>
-                
-                <div id="anuncios-container" class="bg-white rounded-2xl shadow-lg overflow-hidden">
-                    <div class="text-center py-12">
-                        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto"></div>
-                        <p class="mt-4 text-gray-600">Carregando anúncios...</p>
-                    </div>
-                </div>
-                
-  
-        </section>
 
         <section id="faq" class="py-20 bg-gray-50" aria-labelledby="faq-title">
             <div class="container mx-auto px-6">
@@ -782,8 +811,9 @@
                                         </svg>
                                     </div>
                                     <div>
-                                        <h4 class="font-semibold text-gray-800 mb-1">Telefone / WhatsApp</h4>
-                                        <a href="tel:+5521978977392" class="text-gray-600 hover:text-indigo-600 transition">(21) 97897-7392</a>
+                                        <h4 class="font-semibold text-gray-800">Atendimento a empresas</h4>
+                                        <a href="tel:+5521978977392" class="contact-channel text-gray-700 underline hover:text-indigo-600">Ligar: (21) 97897-7392</a>
+                                        <a href="https://wa.me/5521978977392?text=Ol%C3%A1%21%20Gostaria%20de%20conhecer%20as%20solu%C3%A7%C3%B5es%20da%20RGA%20para%20minha%20empresa.%20Podemos%20conversar%20sobre%20nossas%20necessidades%20de%20RH%3F" target="_blank" rel="noopener noreferrer" class="contact-channel text-indigo-700 font-semibold underline">WhatsApp para empresas</a>
                                     </div>
                                 </div>
                                 
@@ -886,6 +916,24 @@
                 </div>
             </div>
         </section>
+
+        <section id="anuncios" class="py-12 md:py-20 bg-gray-50" aria-labelledby="anuncios-title">
+            <div class="container mx-auto px-4 sm:px-6">
+                <div class="text-center mb-6 md:mb-10">
+                    <h2 id="anuncios-title" class="text-3xl md:text-5xl font-bold text-gray-800 mb-3">Vagas e candidaturas</h2>
+                    <p class="text-gray-600">Consulte as vagas disponíveis ou envie seu currículo pelo formulário de candidatura.</p>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-3 mb-4">
+                    <a id="candidatura" href="https://docs.google.com/forms/d/e/1FAIpQLSf7QR3UMlsnj3kpwwsyOv9-53mWzAn8w-dKWOsIIj3qi5-XYQ/viewform?usp=dialog" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center min-h-[44px] px-4 py-2 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white font-semibold">Enviar currículo</a>
+                    <button id="atualizar-vagas" type="button" hidden aria-controls="anuncios-container"
+                            class="min-h-[44px] px-4 py-2 rounded-lg border border-indigo-700 text-indigo-700 font-semibold hover:bg-indigo-50 aria-disabled:opacity-60">Carregar vagas</button>
+                </div>
+                <p id="vagas-status" role="status" class="text-center text-gray-700"></p>
+                <div id="anuncios-container"></div>
+            </div>
+        </section>
     </main>
 
     <footer class="bg-gray-900 text-white py-16" role="contentinfo">
@@ -913,8 +961,8 @@
                         <li><a href="#inicio" class="hover:text-white transition">Início</a></li>
                         <li><a href="#servicos" class="hover:text-white transition">Serviços</a></li>
                         <li><a href="#metodologia" class="hover:text-white transition">Metodologia</a></li>
-                        <li><a href="#anuncios" class="hover:text-white transition">Anúncios</a></li>
-                        <li><a href="#contato" class="hover:text-white transition">Contato</a></li>
+                        <li><a href="#contato" class="hover:text-white transition">Contato para empresas</a></li>
+                        <li><a href="#anuncios" class="hover:text-white transition">Estou procurando emprego</a></li>
                     </ul>
                 </div>
                 
@@ -937,42 +985,40 @@
         </div>
     </footer>
 
-    <a id="floatingWhatsapp" href="https://wa.me/5521978977392?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20como%20a%20RGA%20pode%20ajudar%20minha%20empresa%20a%20ter%20uma%20equipe%20melhor."
-       target="_blank" 
-       rel="noopener noreferrer"
-       class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 bg-green-500 hover:bg-green-600 text-white py-3 px-5 rounded-full shadow-2xl transition-all duration-300 transform hover:scale-110 z-50 flex items-center animate-bounce"
-       style="animation-duration: 2s;">
-        <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 24 24">
+    <a id="floatingWhatsapp" href="https://wa.me/5521978977392?text=Ol%C3%A1%21%20Gostaria%20de%20conhecer%20as%20solu%C3%A7%C3%B5es%20da%20RGA%20para%20minha%20empresa.%20Podemos%20conversar%20sobre%20nossas%20necessidades%20de%20RH%3F"
+       target="_blank" rel="noopener noreferrer" hidden aria-label="Falar com consultor pelo WhatsApp"
+       class="items-center gap-2 text-white py-2 px-4 rounded-full shadow-lg z-40">
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
         </svg>
-        <span class="font-bold">Falar com especialista</span>
+        <span class="font-bold">Falar com consultor</span>
     </a>
 
 
     <script>
-        // Menu Mobile
         const menuBtn = document.getElementById('menuBtn');
         const mobileMenu = document.getElementById('mobileMenu');
-        menuBtn.addEventListener('click', function() {
-            const isOpen = !mobileMenu.classList.contains('hidden');
-            mobileMenu.classList.toggle('hidden');
-            menuBtn.setAttribute('aria-expanded', String(!isOpen));
-        });
 
-        // Smooth Scroll
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.getElementById(this.getAttribute('href').substring(1));
-                if (target) {
-                    window.scrollTo({
-                        top: target.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
-                    mobileMenu.classList.add('hidden');
-                    menuBtn.setAttribute('aria-expanded', 'false');
-                }
-            });
+        function setMobileMenu(open) {
+            mobileMenu.hidden = !open;
+            menuBtn.setAttribute('aria-expanded', String(open));
+        }
+
+        menuBtn.hidden = false;
+        menuBtn.addEventListener('click', () => setMobileMenu(mobileMenu.hidden));
+        mobileMenu.addEventListener('click', (event) => {
+            if (event.target.closest('a[href^="#"]')) {
+                setMobileMenu(false);
+            }
+        });
+        menuBtn.closest('nav').addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !mobileMenu.hidden) {
+                setMobileMenu(false);
+                menuBtn.focus();
+            }
+        });
+        window.matchMedia('(min-width: 1024px)').addEventListener?.('change', (event) => {
+            if (event.matches) setMobileMenu(false);
         });
 
         // Cloudflare & Form Logic
@@ -1038,233 +1084,134 @@
 
         document.querySelectorAll('.stat-card, .premium-card, .methodology-step, .fade-in').forEach(el => observer.observe(el));
 
-        // Evita que o botão flutuante cubra o formulário ou informações do rodapé no mobile.
-        const floatingWhatsapp = document.getElementById('floatingWhatsapp');
-        const floatingSafeZones = document.querySelectorAll('#contato, footer');
-        const floatingObserver = new IntersectionObserver((entries) => {
-            const shouldHide = entries.some(entry => entry.isIntersecting);
-            floatingWhatsapp.classList.toggle('hidden', shouldHide);
-        }, { threshold: 0.08 });
-        floatingSafeZones.forEach(zone => floatingObserver.observe(zone));
     </script>
 
-<script>
-  // CONFIGURAÇÃO OPEN SHEET (Só ajuste aqui)
-// ============================================
-// ATENÇÃO: Substitua os valores abaixo pelos SEUS dados!
-// 1. Obtenha o ID da sua planilha da URL: .../d/e/SEU_ID_AQUI/pub...
-// 2. Use o nome exato da aba da sua planilha (padrão é "Sheet1")
-const OPEN_SHEET_ID = '1n_HcXTihF3XmB9Hjvz6qT-b89adjTqaFidksHzgleR0';
-const SHEET_NAME = 'site'; // Ou "Vagas" se for o nome da sua aba
-const FORMS_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSf7QR3UMlsnj3kpwwsyOv9-53mWzAn8w-dKWOsIIj3qi5-XYQ/viewform?usp=dialog';
+    <script>
+        (() => {
+            const floatingWhatsapp = document.getElementById('floatingWhatsapp');
+            const protectedZones = document.querySelectorAll('#contato, #anuncios, footer');
 
-const API_URL = `https://opensheet.elk.sh/${OPEN_SHEET_ID}/${SHEET_NAME}`;
+            function updateFloatingWhatsapp() {
+                floatingWhatsapp.hidden = Array.from(protectedZones).some((zone) => {
+                    const { top, bottom } = zone.getBoundingClientRect();
+                    return top < window.innerHeight && bottom > 0;
+                });
+            }
 
-// ============================================
-// FUNÇÃO PRINCIPAL - CARREGAR VAGAS
-// ============================================
-async function carregarVagas() {
-    const container = document.getElementById('anuncios-container');
-    
-    // Mostrar loader
-    container.innerHTML = criarLoader();
-    
-    try {
-        console.log('📡 Buscando dados da API OpenSheet...');
-        
-        // Fetch com timeout
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 10000);
-        
-        const response = await fetch(API_URL, { signal: controller.signal });
-        clearTimeout(timeoutId);
-        
-        if (!response.ok) {
-            throw new Error(`Erro HTTP ${response.status}`);
-        }
-        
-        const dados = await response.json();
-        console.log(`✅ ${dados.length} registros recebidos`);
-        
-        // Filtrar vagas com status "OK"
-        const vagasAtivas = filtrarVagasAtivas(dados);
-        console.log(`🎯 ${vagasAtivas.length} vagas ativas encontradas`);
-        
-        // Renderizar
-        if (vagasAtivas.length > 0) {
-            renderizarVagas(container, vagasAtivas);
-        } else {
-            mostrarSemVagas(container);
-        }
-        
-    } catch (error) {
-        console.error('❌ Erro ao carregar vagas:', error);
-        mostrarErro(container, error.message);
-    }
-}
+            updateFloatingWhatsapp();
+            if ('IntersectionObserver' in window) {
+                const floatingObserver = new IntersectionObserver(updateFloatingWhatsapp);
+                protectedZones.forEach((zone) => floatingObserver.observe(zone));
+            } else {
+                window.addEventListener('scroll', updateFloatingWhatsapp, { passive: true });
+                window.addEventListener('resize', updateFloatingWhatsapp);
+                window.addEventListener('load', updateFloatingWhatsapp);
+            }
+        })();
 
-// ============================================
-// FUNÇÕES DE LÓGICA
-// ============================================
-function filtrarVagasAtivas(dados) {
-    // A coluna "SITE" deve conter "OK" (em maiúsculas)
-    return dados.filter(item => {
-        const status = (item['SITE'] || '').toString().toUpperCase().trim();
-        return status === 'OK';
-    });
-}
+        (() => {
+            const OPEN_SHEET_ID = '1n_HcXTihF3XmB9Hjvz6qT-b89adjTqaFidksHzgleR0';
+            const SHEET_NAME = 'site';
+            const API_URL = `https://opensheet.elk.sh/${OPEN_SHEET_ID}/${SHEET_NAME}`;
+            const jobs = document.getElementById('anuncios');
+            const container = document.getElementById('anuncios-container');
+            const status = document.getElementById('vagas-status');
+            const button = document.getElementById('atualizar-vagas');
+            const formsUrl = document.getElementById('candidatura').href;
+            let loading = false;
+            let proximityObserver;
 
-// ============================================
-// FUNÇÕES DE RENDERIZAÇÃO (mantenha seu CSS)
-// ============================================
-function criarLoader() {
-    return `
-        <div class="text-center py-12">
-            <div class="inline-flex items-center justify-center">
-                <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-indigo-600"></div>
-                <span class="ml-3 text-gray-700 font-medium">Carregando vagas disponíveis...</span>
-            </div>
-        </div>
-    `;
-}
+            async function carregarVagas() {
+                if (loading) return;
+                loading = true;
+                proximityObserver?.disconnect();
+                button.setAttribute('aria-disabled', 'true');
+                status.textContent = 'Carregando vagas…';
 
-function mostrarSemVagas(container) {
-    container.innerHTML = `
-        <div class="text-center py-12 bg-white rounded-xl border border-gray-200 shadow-sm">
-            <div class="text-4xl mb-4">📭</div>
-            <p class="text-gray-700 font-medium text-lg">Nenhuma vaga aberta no momento.</p>
-            <p class="text-gray-500 mt-2 text-sm">Novas oportunidades em breve!</p>
-            <a href="${FORMS_URL}" target="_blank" rel="noopener noreferrer"
-               class="inline-block mt-6 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-300">
-               Deixar currículo no banco de talentos
-            </a>
-        </div>
-    `;
-}
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 10000);
 
-function renderizarVagas(container, vagas) {
-    let html = `
-        <div class="overflow-x-auto rounded-xl border border-gray-200 shadow-sm">
-            <table class="jobs-table">
-                <thead>
-                    <tr>
-                        <th class="text-left">Cliente</th>
-                        <th class="text-left">Cargo</th>
-                        <th class="text-left">Local</th>
-                        <th class="text-left">Remuneração</th>
-                        <th class="text-center">Ação</th>
-                    </tr>
-                </thead>
-                <tbody>`;
-    
-    vagas.forEach((vaga, index) => {
-        // Limpar e formatar os dados
-        const cliente = formatarTexto(vaga['Cliente'] || '');
-        const cargo = formatarTexto(vaga['Cargo'] || '');
-        const local = formatarTexto(vaga['Local'] || 'Manaus/AM');
-        const salario = formatarTexto(vaga['Salário, Local, etc'] || 'A combinar');
-        
-        html += `
-            <tr class="${index % 2 === 0 ? 'bg-white' : 'bg-gray-50'} hover:bg-indigo-50 transition-colors">
-                <td data-label="Cliente" class="font-medium text-gray-900">${escapeHTML(cliente)}</td>
-                <td data-label="Cargo" class="font-semibold text-gray-800">${escapeHTML(cargo)}</td>
-                <td data-label="Local" class="text-gray-700">${escapeHTML(local)}</td>
-                <td data-label="Remuneração" class="text-gray-700">${escapeHTML(salario)}</td>
-                <td data-label="Ação" class="text-center">
-                    <a href="${FORMS_URL}" target="_blank" rel="noopener noreferrer"
-                       class="inline-block apply-btn bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700">
-                       Candidate-se
-                    </a>
-                </td>
-            </tr>`;
-    });
-    
-    html += `
-                </tbody>
-            </table>
-        </div>
-        
-        <div class="mt-8 text-center">
-            <p class="text-gray-600 text-sm mb-4">Encontrou uma vaga do seu interesse?</p>
-            <a href="${FORMS_URL}" target="_blank" rel="noopener noreferrer"
-               class="inline-block bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-lg transition duration-300 shadow-md hover:shadow-lg">
-               🚀 Cadastrar Currículo Agora
-            </a>
-        </div>`;
-    
-    container.innerHTML = html;
-}
+                try {
+                    const response = await fetch(API_URL, { signal: controller.signal });
+                    if (!response.ok) throw new Error('Falha ao consultar vagas');
 
-function mostrarErro(container, mensagem) {
-    container.innerHTML = `
-        <div class="text-center py-12 bg-gradient-to-br from-red-50 to-orange-50 rounded-xl border border-red-200 shadow-sm">
-            <div class="text-5xl mb-4">⚠️</div>
-            <p class="text-red-600 font-bold text-xl mb-3">Ops! Sistema temporariamente indisponível</p>
-            <p class="text-gray-700 mb-6">Não foi possível carregar a lista de vagas no momento. Este canal é exclusivo para candidatos em busca de oportunidades.</p>
-            <div class="space-y-4 max-w-md mx-auto">
-                <a href="${FORMS_URL}" target="_blank" rel="noopener noreferrer"
-                   class="block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-6 rounded-lg transition duration-300 shadow-lg hover:shadow-xl">
-                   📝 Quero me candidatar a uma vaga
-                </a>
-                <a href="https://wa.me/5521978977392?text=Ol%C3%A1%21%20Estou%20buscando%20uma%20vaga%20e%20gostaria%20de%20saber%20sobre%20as%20oportunidades%20dispon%C3%ADveis."
-                   target="_blank" rel="noopener noreferrer"
-                   class="block bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-6 rounded-lg transition duration-300 shadow-lg hover:shadow-xl">
-                   💬 Falar com recrutador sobre vagas
-                </a>
-            </div>
-            <p class="text-gray-500 text-sm mt-6">${escapeHTML(mensagem.substring(0, 150))}</p>
-        </div>
-    `;
-}
+                    const dados = await response.json();
+                    if (!Array.isArray(dados)) throw new Error('Formato de vagas inválido');
 
-// ============================================
-// FUNÇÕES UTILITÁRIAS
-// ============================================
-function formatarTexto(texto) {
-    if (!texto || typeof texto !== 'string') return '';
-    return texto
-        .replace(/[\n\r\t]/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim()
-        .substring(0, 150);
-}
+                    const vagas = dados.filter((item) => String(item?.SITE ?? '').trim().toUpperCase() === 'OK');
+                    if (vagas.length) renderizarVagas(vagas);
+                    else container.replaceChildren();
 
-function escapeHTML(texto) {
-    if (!texto) return '';
-    const div = document.createElement('div');
-    div.textContent = texto;
-    return div.innerHTML;
-}
+                    status.textContent = vagas.length ? 'Vagas atualizadas.' : 'Nenhuma vaga aberta no momento.';
+                    button.textContent = 'Atualizar vagas';
+                } catch {
+                    container.replaceChildren();
+                    status.textContent = 'Não foi possível carregar as vagas. Você pode tentar novamente ou enviar seu currículo pelo formulário de candidatura.';
+                    button.textContent = 'Tentar novamente';
+                } finally {
+                    clearTimeout(timeoutId);
+                    loading = false;
+                    button.removeAttribute('aria-disabled');
+                }
+            }
 
-// ============================================
-// INICIALIZAÇÃO
-// ============================================
-document.addEventListener('DOMContentLoaded', carregarVagas);
+            function formatarTexto(texto) {
+                if (typeof texto !== 'string') return '';
+                return texto.replace(/\s+/g, ' ').trim().slice(0, 150);
+            }
 
-// Adiciona botão flutuante para atualizar
-document.addEventListener('DOMContentLoaded', function() {
-    const botao = document.createElement('button');
-    botao.id = 'atualizar-vagas';
-    botao.className = 'fixed bottom-24 left-6 bg-gradient-to-r from-indigo-500 to-purple-500 text-white p-3 rounded-full shadow-lg hover:shadow-xl transition transform hover:scale-110 z-40 hidden md:block';
-    botao.innerHTML = '🔄';
-    botao.title = 'Atualizar lista de vagas';
-    botao.addEventListener('click', () => {
-        botao.style.transform = 'rotate(360deg)';
-        botao.style.transition = 'transform 0.5s';
-        carregarVagas();
-        setTimeout(() => {
-            botao.style.transform = '';
-        }, 500);
-    });
-    document.body.appendChild(botao);
-});
-</script>
+            function escapeHTML(texto) {
+                const div = document.createElement('div');
+                div.textContent = texto;
+                return div.innerHTML;
+            }
 
-    <button id="backToTop" class="fixed bottom-24 right-6 bg-gradient-to-r from-indigo-600 to-purple-600 text-white p-3 rounded-full shadow-lg hover:shadow-xl transition transform hover:scale-110 z-40 hidden" aria-label="Voltar ao topo">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
-        </svg>
-    </button>
+            function renderizarVagas(vagas) {
+                const linhas = vagas.map((vaga) => {
+                    const cliente = formatarTexto(vaga.Cliente);
+                    const cargo = formatarTexto(vaga.Cargo);
+                    const local = formatarTexto(vaga.Local) || 'Local a confirmar';
+                    const salario = formatarTexto(vaga['Salário, Local, etc']) || 'A combinar';
+                    return `
+                        <tr>
+                            <td data-label="Cliente" class="font-medium">${escapeHTML(cliente)}</td>
+                            <td data-label="Cargo" class="font-semibold">${escapeHTML(cargo)}</td>
+                            <td data-label="Local">${escapeHTML(local)}</td>
+                            <td data-label="Remuneração">${escapeHTML(salario)}</td>
+                            <td class="text-center">
+                                <a href="${formsUrl}" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center min-h-[44px] apply-btn">Candidate-se</a>
+                            </td>
+                        </tr>`;
+                }).join('');
+
+                container.innerHTML = `
+                    <div class="mt-4 overflow-x-auto rounded-xl bg-white border border-gray-200">
+                        <table class="jobs-table" aria-label="Vagas disponíveis">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Cliente</th>
+                                    <th scope="col">Cargo</th>
+                                    <th scope="col">Local</th>
+                                    <th scope="col">Remuneração</th>
+                                    <th scope="col">Candidatura</th>
+                                </tr>
+                            </thead>
+                            <tbody>${linhas}</tbody>
+                        </table>
+                    </div>`;
+            }
+
+            button.hidden = false;
+            button.addEventListener('click', carregarVagas);
+            if ('IntersectionObserver' in window) {
+                proximityObserver = new IntersectionObserver((entries) => {
+                    if (entries.some((entry) => entry.isIntersecting)) carregarVagas();
+                }, { rootMargin: '0px 0px 64px' });
+                proximityObserver.observe(jobs);
+            }
+        })();
+    </script>
 
 </body>
 </html>
