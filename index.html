@@ -4,30 +4,53 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <title>RGA Consultoria de RH - Conectando Talentos | Manaus-AM</title>
-    <meta name="description" content="RGA Consultoria oferece soluções estratégicas em RH com foco em recrutamento e seleção por competências. +200 profissionais recolocados, +50 empresas atendidas. Atendemos no Norte, Centro-Oeste e Nordeste do Brasil.">
-    <meta name="keywords" content="consultoria rh, recursos humanos manaus, recrutamento por competências, seleção de talentos, treinamento, desenvolvimento de equipes, rga consultoria, disc, avaliação comportamental">
+    <title>Consultoria de RH para Empresas | RGA Consultoria</title>
+    <meta name="description" content="Recrutamento e seleção, estruturação de RH e desenvolvimento de equipes. Soluções personalizadas de gestão de pessoas para empresas em todo o Brasil.">
     <meta name="author" content="RGA Consultoria de RH">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://www.consultoriarga.com.br">
-    
+    <link rel="canonical" href="https://consultoriarga.com.br/">
+
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.consultoriarga.com.br">
-    <meta property="og:title" content="RGA Consultoria de RH - Conectando Talentos">
-    <meta property="og:description" content="Especialistas em recrutamento e seleção por competências. +200 profissionais recolocados, 95% de assertividade, garantia de 30 dias.">
-    <meta property="og:image" content="https://www.consultoriarga.com.br/logo.png">
+    <meta property="og:url" content="https://consultoriarga.com.br/">
+    <meta property="og:title" content="RGA | Sua parceira estratégica em RH">
+    <meta property="og:description" content="Recrutamento e seleção, estruturação de RH e desenvolvimento de equipes. Soluções personalizadas de gestão de pessoas para empresas em todo o Brasil.">
+    <meta property="og:site_name" content="RGA Consultoria">
     <meta property="og:locale" content="pt_BR">
-    
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://www.consultoriarga.com.br">
-    <meta property="twitter:title" content="RGA Consultoria de RH - Conectando Talentos">
-    <meta property="twitter:description" content="Especialistas em recrutamento e seleção por competências. +200 profissionais recolocados, 95% de assertividade.">
-    <meta property="twitter:image" content="https://www.consultoriarga.com.br/logo.png">
-    
+    <meta property="og:image" content="https://consultoriarga.com.br/og-rga.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Consultoria de RH para empresas, com o logotipo da RGA">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://consultoriarga.com.br/">
+    <meta name="twitter:title" content="RGA | Sua parceira estratégica em RH">
+    <meta name="twitter:description" content="Recrutamento e seleção, estruturação de RH e desenvolvimento de equipes. Soluções personalizadas de gestão de pessoas para empresas em todo o Brasil.">
+    <meta name="twitter:image" content="https://consultoriarga.com.br/og-rga.jpg">
+    <meta name="twitter:image:alt" content="Consultoria de RH para empresas, com o logotipo da RGA">
+
     <link rel="icon" type="image/png" href="logo.png">
-    
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "RGA Consultoria",
+        "legalName": "Instituto RGA de Desenvolvimento Humano Ltda",
+        "taxID": "55.534.852/0001-50",
+        "url": "https://consultoriarga.com.br/",
+        "logo": "https://consultoriarga.com.br/logo.png",
+        "telephone": "+5521978977392",
+        "description": "Recrutamento e seleção, estruturação de RH e desenvolvimento de equipes. Soluções personalizadas de gestão de pessoas para empresas em todo o Brasil.",
+        "areaServed": {
+            "@type": "Country",
+            "name": "Brasil"
+        }
+    }
+    </script>
+
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <script id="turnstile-api" src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
     
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
@@ -183,11 +206,62 @@
         }
         
         html {
-            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
         }
-        
-        section {
-            scroll-margin-top: 80px;
+
+        @media (prefers-reduced-motion: no-preference) {
+            html {
+                scroll-behavior: smooth;
+            }
+        }
+
+        #menuBtn {
+            min-width: 44px;
+            min-height: 44px;
+        }
+
+        #mobileMenu {
+            max-height: calc(100dvh - 80px);
+            overflow-y: auto;
+        }
+
+        #mobileMenu a, #contato .contact-channel {
+            display: flex;
+            align-items: center;
+            min-height: 44px;
+        }
+
+        #floatingWhatsapp {
+            position: fixed;
+            bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+            right: calc(1rem + env(safe-area-inset-right, 0px));
+            min-height: 44px;
+            background-color: #166534;
+        }
+
+        #floatingWhatsapp:not([hidden]) {
+            display: inline-flex;
+        }
+
+        #floatingWhatsapp:hover {
+            background-color: #14532d;
+        }
+
+        #anuncios .jobs-table td {
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 768px) {
+            #anuncios .jobs-table td {
+                padding-left: 16px;
+            }
+
+            #anuncios .jobs-table td::before {
+                position: static;
+                display: block;
+                width: auto;
+                margin-bottom: 0.25rem;
+            }
         }
         
         /* Honeypot spam protection */
@@ -346,95 +420,114 @@
             background-color: #fee2e2;
             color: #991b1b;
         }
+
+        :focus-visible {
+            outline: 2px solid #1e1b4b;
+            outline-offset: 2px;
+            box-shadow: 0 0 0 2px #fff;
+        }
+
+        .skip-link {
+            position: fixed;
+            z-index: 60;
+            inset: 0.5rem auto auto 0.5rem;
+            max-width: calc(100% - 1rem);
+            padding: 0.75rem 1rem;
+            color: #1e1b4b;
+            background: #fff;
+            text-decoration: underline;
+        }
+
+        .skip-link:not(:focus) {
+            clip-path: inset(50%);
+        }
+
+        #main-content:focus-visible {
+            outline-offset: -4px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+
+            .fade-in {
+                opacity: 1;
+                transform: none;
+            }
+        }
     </style>
 </head>
 <body class="bg-gray-50">
-    <a href="#main-content" class="sr-only focus:not-sr-only text-blue-600 bg-white p-2 absolute z-50">Pular para o conteúdo principal</a>
+    <!-- Preserva a navegação nativa do link diante do listener compartilhado das âncoras. -->
+    <a href="#main-content" class="skip-link" onclick="event.stopImmediatePropagation()">Pular para o conteúdo principal</a>
     
-    <header class="bg-white shadow-md fixed w-full top-0 z-50" role="banner">
-        <nav class="container mx-auto px-6 py-4" role="navigation" aria-label="Navegação principal">
+    <header class="bg-white shadow-md fixed w-full top-0 z-40" role="banner">
+        <nav class="container mx-auto px-4 py-2 lg:px-6 lg:py-3" role="navigation" aria-label="Navegação principal">
             <div class="flex justify-between items-center">
                 <a href="#inicio" class="flex items-center space-x-3" aria-label="Página inicial da RGA Consultoria">
-                    <img src="logo.png" alt="Logo da RGA Consultoria de Recursos Humanos" class="h-12 w-auto">
+                    <img src="logo.png" alt="Logo da RGA Consultoria de Recursos Humanos" width="828" height="778" class="h-12 w-auto">
                     <div>
-                        <h1 class="text-xl font-bold text-gray-800">RGA Consultoria</h1>
+                        <p class="text-xl font-bold text-gray-800">RGA Consultoria</p>
                         <p class="text-xs text-gray-500">Recursos Humanos</p>
                     </div>
                 </a>
                 
-                <div class="hidden md:flex space-x-8" role="menubar">
-                    <a href="#inicio" class="nav-link text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Início</a>
-                    <a href="#servicos" class="nav-link text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Serviços</a>
-                    <a href="#metodologia" class="nav-link text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Metodologia</a>
-                    <a href="#sobre" class="nav-link text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Sobre</a>
-                    <a href="#anuncios" class="nav-link text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Anúncios</a>
-                    <a href="#contato" class="nav-link text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Contato</a>
+                <div class="hidden lg:flex items-center gap-4 xl:gap-8">
+                    <a href="#inicio" class="nav-link text-gray-700 hover:text-indigo-600 font-medium">Início</a>
+                    <a href="#servicos" class="nav-link text-gray-700 hover:text-indigo-600 font-medium">Serviços</a>
+                    <a href="#metodologia" class="nav-link text-gray-700 hover:text-indigo-600 font-medium">Metodologia</a>
+                    <a href="#sobre" class="nav-link text-gray-700 hover:text-indigo-600 font-medium">Sobre</a>
+                    <a href="#contato" class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-4 py-3 rounded-lg font-semibold hover:from-indigo-700 hover:to-purple-700">Fale com um consultor</a>
+                    <a href="#anuncios" class="text-sm text-gray-600 underline hover:text-indigo-600">Estou procurando emprego</a>
                 </div>
-                
-                <a href="#contato" class="hidden md:block bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-6 py-2.5 rounded-lg font-semibold hover:from-indigo-700 hover:to-purple-700 transition transform hover:scale-105" aria-label="Ir para seção de contato">
-                    Fale Conosco
-                </a>
-                
-                <button id="menuBtn" class="md:hidden text-gray-700 p-2" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobileMenu">
+
+                <button id="menuBtn" type="button" hidden class="lg:hidden text-gray-700 p-2" aria-label="Menu de navegação" aria-expanded="false" aria-controls="mobileMenu">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                     </svg>
                 </button>
             </div>
-            
-            <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4 border-t border-gray-100 pt-4" role="menu" aria-labelledby="menuBtn">
-                <a href="#inicio" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Início</a>
-                <a href="#servicos" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Serviços</a>
-                <a href="#metodologia" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Metodologia</a>
-                <a href="#sobre" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Sobre</a>
-                <a href="#anuncios" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Anúncios</a>
-                <a href="#contato" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium" role="menuitem">Contato</a>
+
+            <div id="mobileMenu" hidden class="lg:hidden mt-2 pb-2 border-t border-gray-100 pt-2">
+                <a href="#inicio" class="px-2 text-gray-700 hover:text-indigo-600 font-medium">Início</a>
+                <a href="#servicos" class="px-2 text-gray-700 hover:text-indigo-600 font-medium">Serviços</a>
+                <a href="#metodologia" class="px-2 text-gray-700 hover:text-indigo-600 font-medium">Metodologia</a>
+                <a href="#sobre" class="px-2 text-gray-700 hover:text-indigo-600 font-medium">Sobre</a>
+                <a href="#contato" class="px-2 text-indigo-700 font-semibold">Fale com um consultor</a>
+                <a href="#anuncios" class="px-2 text-sm text-gray-600 underline hover:text-indigo-600">Estou procurando emprego</a>
             </div>
         </nav>
     </header>
 
-    <main id="main-content">
+    <main id="main-content" tabindex="-1">
         
         <section id="inicio" class="gradient-bg text-white pt-32 pb-24" role="banner" aria-labelledby="hero-title">
             <div class="container mx-auto px-6">
                 <div class="max-w-4xl mx-auto text-center fade-in">
-                    <span class="inline-block bg-white/20 backdrop-blur-sm text-white text-sm font-medium px-4 py-2 rounded-full mb-6 border border-white/30">
-                        🚀 Especialistas em RH - Manaus & Todo Brasil
-                    </span>
-                    
-                    <h2 id="hero-title" class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
-                        Conectando Talentos
-                    </h2>
-                    
-                    <p class="text-xl md:text-2xl mb-10 opacity-95 leading-relaxed">
-                        Especialista em Recrutamento e Seleção, ajudando sua empresa a contratar melhor, mais rápido e com mais assertividade.
+                    <h1 id="hero-title" class="text-3xl sm:text-5xl md:text-6xl font-bold mb-6 leading-tight">
+                        Ajudamos sua empresa a construir equipes melhores.
+                    </h1>
+
+                    <p class="text-lg md:text-2xl mb-10 opacity-95 leading-relaxed">
+                        Contrate com mais segurança, estruture sua gestão de pessoas e desenvolva uma equipe preparada para crescer com o seu negócio.
                     </p>
-                    
-                    <div class="flex flex-col sm:flex-row gap-4 justify-center mb-10">
-                        <a href="#anuncios" class="bg-white text-indigo-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-100 transition transform hover:scale-105 shadow-lg flex items-center justify-center">
-                            📢 Ver Anúncios
-                        </a>
-                        <a href="https://wa.me/5521978977392?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20como%20a%20RGA%20pode%20ajudar%20minha%20empresa%20a%20ter%20uma%20equipe%20melhor." target="_blank" rel="noopener noreferrer" class="border-2 border-white text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-white hover:text-indigo-600 transition flex items-center justify-center">
-                            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="https://wa.me/5521978977392?text=Ol%C3%A1%21%20Gostaria%20de%20conhecer%20as%20solu%C3%A7%C3%B5es%20da%20RGA%20para%20minha%20empresa.%20Podemos%20conversar%20sobre%20nossas%20necessidades%20de%20RH%3F" target="_blank" rel="noopener noreferrer" class="bg-white text-indigo-600 px-4 sm:px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-100 transition transform hover:scale-105 shadow-lg flex items-center justify-center">
+                            <svg class="w-5 h-5 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
                             </svg>
                             Quero fortalecer minha equipe
                         </a>
-                    </div>
-
-                    <div class="flex flex-wrap justify-center gap-6 text-sm font-medium text-white">
-                        <div class="flex items-center gap-2 bg-white/20 px-4 py-2 rounded-full backdrop-blur-md">
-                            <svg class="w-5 h-5 text-green-300" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-                            </svg>
-                            Garantia de 30 dias
-                        </div>
-                        <div class="flex items-center gap-2 bg-white/20 px-4 py-2 rounded-full backdrop-blur-md">
-                            <svg class="w-5 h-5 text-green-300" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-                            </svg>
-                            95% de Assertividade
-                        </div>
+                        <a href="#servicos" class="border-2 border-white text-white px-4 sm:px-8 py-4 rounded-lg font-bold text-lg hover:bg-white hover:text-indigo-600 transition flex items-center justify-center">
+                            Conheça nossas soluções
+                        </a>
                     </div>
                 </div>
             </div>
@@ -442,112 +535,93 @@
 
         <section class="py-20 bg-white" aria-labelledby="stats-title">
             <div class="container mx-auto px-6">
-                <h2 id="stats-title" class="sr-only">Nossos Números e Resultados</h2>
+                <h2 id="stats-title" class="sr-only">Como apoiamos sua empresa</h2>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div class="stat-card">
-                        <div class="text-5xl font-bold gradient-text mb-2">+200</div>
-                        <div class="text-gray-600 font-medium">Profissionais Recolocados</div>
+                        <h3 class="text-2xl font-bold gradient-text mb-2">Contratação</h3>
+                        <p class="text-gray-600">Defina o perfil da vaga e compare candidatos com critérios claros.</p>
                     </div>
                     <div class="stat-card">
-                        <div class="text-5xl font-bold gradient-text mb-2">+50</div>
-                        <div class="text-gray-600 font-medium">Empresas Atendidas</div>
+                        <h3 class="text-2xl font-bold gradient-text mb-2">Processos de RH</h3>
+                        <p class="text-gray-600">Organize políticas e rotinas de gestão de pessoas conforme as necessidades do negócio.</p>
                     </div>
                     <div class="stat-card">
-                        <div class="text-5xl font-bold gradient-text mb-2">95%</div>
-                        <div class="text-gray-600 font-medium">Nível de Assertividade</div>
+                        <h3 class="text-2xl font-bold gradient-text mb-2">Desenvolvimento de equipes</h3>
+                        <p class="text-gray-600">Identifique competências que a equipe precisa desenvolver para apoiar os objetivos da empresa.</p>
                     </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="py-10 bg-gray-50 border-y border-gray-200">
-            <div class="container mx-auto px-6">
-                <p class="text-center text-sm font-semibold text-gray-500 uppercase tracking-wider mb-8">Empresas que confiam na RGA</p>
-                <div class="flex flex-wrap justify-center items-center gap-8 md:gap-12 opacity-60">
-                    <div class="text-gray-600 font-bold text-lg">BMP Office</div>
-                    <div class="text-gray-600 font-bold text-lg">Meta Vidros</div>
-                    <div class="text-gray-600 font-bold text-lg">Tropical Mix</div>
-                    <div class="text-gray-600 font-bold text-lg">Jóia Rara</div>
                 </div>
             </div>
         </section>
 
         <section id="servicos" class="py-24 bg-white" aria-labelledby="services-title">
             <div class="container mx-auto px-6">
-                <div class="text-center mb-16">
+                <div class="text-center mb-12">
                     <h2 id="services-title" class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Nossos Serviços</h2>
                     <p class="text-xl text-gray-600 max-w-3xl mx-auto">
-                        Oferecemos soluções personalizadas de RH com foco em resultados sustentáveis.
+                        Converse com a RGA sobre como contratar, estruturar o RH e desenvolver a equipe da sua empresa.
                     </p>
                 </div>
-            
-                <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-                    <div class="premium-card p-8 rounded-2xl relative border-2 border-indigo-200">
-                        <div class="absolute top-0 right-0 bg-gradient-to-br from-indigo-600 to-purple-600 text-white text-xs font-bold px-3 py-1 rounded-bl-lg">
-                            DESTAQUE
-                        </div>
-                        <div class="service-icon bg-gradient-to-br from-indigo-100 to-purple-100">
-                            <svg class="w-8 h-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Recrutamento e Seleção por Competências</h3>
-                        <p class="text-gray-600 mb-6 leading-relaxed">
-                            Nossa metodologia vai além do currículo. Identificamos as competências comportamentais e técnicas essenciais para cada vaga, garantindo um alinhamento perfeito entre o candidato e a cultura da sua empresa.
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                    <article class="premium-card rounded-2xl p-6 flex flex-col">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-3">Contratar</h3>
+                        <p class="text-gray-600 leading-relaxed mb-6">
+                            Recrutamento e seleção por competências, com alinhamento do perfil da vaga e pareceres sobre os candidatos apresentados para apoiar sua decisão.
                         </p>
-                        <ul class="space-y-3 text-gray-700">
-                            <li class="flex items-start">
-                                <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-                                </svg>
-                                <span>Mapeamento de perfil comportamental (DISC)</span>
-                            </li>
-                            <li class="flex items-start">
-                                <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-                                </svg>
-                                <span>Assertividade na alocação do candidato</span>
-                            </li>
-                            <li class="flex items-start">
-                                <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-                                </svg>
-                                <span><strong>Garantia de reposição de até 30 dias</strong></span>
-                            </li>
-                        </ul>
-                    </div>
-                    
-                    <div class="premium-card p-8 rounded-2xl">
-                        <div class="service-icon bg-gradient-to-br from-purple-100 to-pink-100">
-                            <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
-                            </svg>
+                        <div class="mt-auto space-y-3">
+                            <a href="https://wa.me/5521978977392?text=Ol%C3%A1%21%20Preciso%20contratar%20profissionais%20para%20minha%20empresa%20e%20gostaria%20de%20conversar%20sobre%20recrutamento%20e%20sele%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer" class="block rounded-lg bg-indigo-700 px-4 py-3 text-center font-semibold text-white hover:bg-indigo-800">
+                                Preciso contratar profissionais
+                            </a>
+                            <a href="#contato" class="inline-block py-2 text-indigo-700 underline">Usar o formulário de contato</a>
                         </div>
-                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Consultoria em RH</h3>
-                        <p class="text-gray-600 mb-6 leading-relaxed">
-                            Assessoria estratégica para otimizar processos e políticas de recursos humanos, alinhando gestão de pessoas aos objetivos do negócio.
+                    </article>
+
+                    <article class="premium-card rounded-2xl p-6 flex flex-col">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-3">Estruturar</h3>
+                        <p class="text-gray-600 leading-relaxed mb-6">
+                            Consultoria para organizar processos, políticas e procedimentos de RH de acordo com as necessidades da sua empresa.
                         </p>
-                        <ul class="space-y-3 text-gray-700">
-                            <li class="flex items-start">
-                                <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-                                </svg>
-                                <span>Diagnóstico organizacional</span>
-                            </li>
-                            <li class="flex items-start">
-                                <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-                                </svg>
-                                <span>Reestruturação de processos de RH</span>
-                            </li>
-                            <li class="flex items-start">
-                                <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-                                </svg>
-                                <span>Desenvolvimento de políticas e procedimentos</span>
-                            </li>
-                        </ul>
+                        <div class="mt-auto space-y-3">
+                            <a href="https://wa.me/5521978977392?text=Ol%C3%A1%21%20Quero%20estruturar%20o%20RH%20da%20minha%20empresa%20e%20gostaria%20de%20conversar%20sobre%20processos%20e%20pol%C3%ADticas%20de%20RH." target="_blank" rel="noopener noreferrer" class="block rounded-lg bg-indigo-700 px-4 py-3 text-center font-semibold text-white hover:bg-indigo-800">
+                                Quero estruturar meu RH
+                            </a>
+                            <a href="#contato" class="inline-block py-2 text-indigo-700 underline">Usar o formulário de contato</a>
+                        </div>
+                    </article>
+
+                    <article class="premium-card rounded-2xl p-6 flex flex-col">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-3">Desenvolver</h3>
+                        <p class="text-gray-600 leading-relaxed mb-6">
+                            Conte o que sua equipe precisa desenvolver. Podemos avaliar o momento da empresa e entender se há uma forma de apoiar, com uma proposta personalizada quando houver um escopo definido.
+                        </p>
+                        <div class="mt-auto space-y-3">
+                            <a href="https://wa.me/5521978977392?text=Ol%C3%A1%21%20Quero%20desenvolver%20minha%20equipe%20e%20gostaria%20de%20conversar%20sobre%20as%20necessidades%20da%20minha%20empresa." target="_blank" rel="noopener noreferrer" class="block rounded-lg bg-indigo-700 px-4 py-3 text-center font-semibold text-white hover:bg-indigo-800">
+                                Quero desenvolver minha equipe
+                            </a>
+                            <a href="#contato" class="inline-block py-2 text-indigo-700 underline">Usar o formulário de contato</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="parceria" class="py-20 bg-indigo-50" aria-labelledby="partnership-title">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto">
+                    <h2 id="partnership-title" class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">Seu negócio cresce. Seu RH precisa acompanhar.</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Demanda pontual</h3>
+                            <p class="text-gray-700 leading-relaxed">Para uma necessidade definida, como selecionar profissionais para uma vaga ou revisar um processo de RH.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Parceria contínua</h3>
+                            <p class="text-gray-700 leading-relaxed">Para necessidades recorrentes, a proposta pode prever acompanhamento de RH com escopo e frequência combinados com a sua empresa.</p>
+                        </div>
                     </div>
+                    <a href="https://wa.me/5521978977392?text=Ol%C3%A1%21%20Gostaria%20de%20conversar%20sobre%20uma%20parceria%20cont%C3%ADnua%20de%20RH%20para%20minha%20empresa." target="_blank" rel="noopener noreferrer" class="inline-block rounded-lg bg-indigo-700 px-5 py-3 text-center font-semibold text-white hover:bg-indigo-800">
+                        Conversar sobre parceria no WhatsApp
+                    </a>
                 </div>
             </div>
         </section>
@@ -559,7 +633,7 @@
                         Nossa Metodologia de Recrutamento
                     </h2>
                     <p class="text-xl text-gray-600 max-w-3xl mx-auto">
-                        Um processo estruturado e validado que garante a contratação dos profissionais mais adequados para cada posição.
+                        Da definição do perfil à apresentação dos candidatos, organizamos a seleção com base nas competências que a vaga exige.
                     </p>
                 </div>
                 
@@ -569,7 +643,7 @@
                         <div class="bg-white p-8 rounded-xl shadow-lg">
                             <h3 class="text-2xl font-bold text-gray-800 mb-4">Alinhamento de Competências</h3>
                             <p class="text-gray-600 leading-relaxed">
-                                Mapеamos competências e entregamos candidatos alinhados à cultura da sua empresa.
+                                Mapeamos com sua empresa as competências técnicas e comportamentais da vaga e definimos os critérios de seleção.
                             </p>
                         </div>
                     </div>
@@ -577,9 +651,9 @@
                     <div class="methodology-step">
                         <div class="step-number" aria-label="Etapa 2">2</div>
                         <div class="bg-white p-8 rounded-xl shadow-lg">
-                            <h3 class="text-2xl font-bold text-gray-800 mb-4">Avaliação Psicológica e Comportamental (DISC)</h3>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4">Mapeamento de Perfil Comportamental</h3>
                             <p class="text-gray-600 leading-relaxed mb-4">
-                                Aplicamos o teste DISC, uma ferramenta reconhecida internacionalmente, para mapear o perfil comportamental dos candidatos. Essa avaliação nos permite identificar características como estilo de comunicação, motivadores, forma de lidar com desafios e trabalho em equipe.
+                                Analisamos aspectos como comunicação, colaboração e formas de lidar com desafios à luz dos critérios da vaga.
                             </p>
                         </div>
                     </div>
@@ -589,13 +663,13 @@
                         <div class="bg-white p-8 rounded-xl shadow-lg">
                             <h3 class="text-2xl font-bold text-gray-800 mb-4">Apresentação de Candidatos e Acompanhamento</h3>
                             <p class="text-gray-600 leading-relaxed mb-4">
-                                Apresentamos apenas os candidatos que atendem rigorosamente aos critérios estabelecidos, acompanhados de relatórios detalhados com análise de perfil, competências e recomendações.
+                                Apresentamos os candidatos selecionados com uma análise do perfil e das competências. Acompanhamos o retorno da empresa durante a seleção.
                             </p>
                             <div class="flex items-center space-x-2 text-indigo-600 font-semibold">
                                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                                     <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
                                 </svg>
-                                <span>Garantia de 30 dias de reposição</span>
+                                <span>Consulte as condições de reposição na proposta.</span>
                             </div>
                         </div>
                     </div>
@@ -606,24 +680,24 @@
         <section class="py-24 bg-white">
             <div class="container mx-auto px-6">
                 <div class="text-center mb-16">
-                    <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Investimento que Se Paga</h2>
+                    <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">O que sua empresa ganha com um processo estruturado</h2>
                     <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-                        Cada real investido em recrutamento certo economiza R$ 5 em turnover
+                        Critérios compartilhados ajudam quem contrata a comparar perfis e fundamentar a decisão.
                     </p>
                 </div>
 
                 <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
                     <div class="text-center p-8 bg-gray-50 rounded-2xl shadow-lg border border-gray-100">
-                        <div class="text-5xl font-black gradient-text mb-4">+40%</div>
-                        <p class="text-gray-700 font-medium text-lg">Produtividade da Equipe</p>
+                        <h3 class="text-2xl font-bold gradient-text mb-4">Prioridades claras</h3>
+                        <p class="text-gray-700 text-lg">Defina o que é indispensável para a função antes de iniciar a seleção.</p>
                     </div>
                     <div class="text-center p-8 bg-gray-50 rounded-2xl shadow-lg border border-gray-100">
-                        <div class="text-5xl font-black gradient-text mb-4">-60%</div>
-                        <p class="text-gray-700 font-medium text-lg">Redução de Turnover</p>
+                        <h3 class="text-2xl font-bold gradient-text mb-4">Comparação consistente</h3>
+                        <p class="text-gray-700 text-lg">Analise os perfis a partir dos mesmos critérios ao longo do processo.</p>
                     </div>
                     <div class="text-center p-8 bg-gray-50 rounded-2xl shadow-lg border border-gray-100">
-                        <div class="text-5xl font-black gradient-text mb-4">7 dias</div>
-                        <p class="text-gray-700 font-medium text-lg">Agilidade no Fechamento</p>
+                        <h3 class="text-2xl font-bold gradient-text mb-4">Decisão fundamentada</h3>
+                        <p class="text-gray-700 text-lg">Use a análise de competências para orientar a escolha e o retorno aos candidatos.</p>
                     </div>
                 </div>
             </div>
@@ -636,24 +710,24 @@
                         <h2 id="about-title" class="text-4xl md:text-5xl font-bold text-gray-800 mb-6">Quem Somos</h2>
                         <div class="space-y-6 text-gray-600 leading-relaxed text-lg">
                             <p>
-                                O <strong>Instituto RGA de Desenvolvimento Humano</strong> é uma consultoria de recursos humanos sediada em Manaus (AM) com atuação nacional. Somos especialistas em conectar empresas aos melhores talentos.
+                                O <strong>Instituto RGA de Desenvolvimento Humano</strong> é uma consultoria de recursos humanos sediada em Manaus (AM), com atuação nacional.
                             </p>
                             <p>
-                                Nossa equipe é especializada em <strong>recrutamento e seleção por competências</strong>, atendendo clientes de todo o Brasil com excelência e personalização.
+                                Apoiamos empresas no <strong>recrutamento e seleção por competências</strong> e na estruturação de seus processos de gestão de pessoas.
                             </p>
                             <p>
-                                Atuamos principalmente nas regiões <strong>Norte, Centro-Oeste e Nordeste</strong>, oferecendo atendimento online e suporte próximo e personalizado.
+                                Atuamos principalmente nas regiões <strong>Norte, Centro-Oeste e Nordeste</strong>, com atendimento online.
                             </p>
                         </div>
                         
                         <div class="mt-10 grid grid-cols-2 gap-6">
                             <div class="bg-gray-50 p-6 rounded-xl text-center">
                                 <h3 class="font-bold text-gray-800 mb-2">Visão</h3>
-                                <p class="text-gray-600 text-sm">Ser reconhecida nacionalmente pela qualidade e inovação em consultoria de RH.</p>
+                                <p class="text-gray-600 text-sm">Ser referência em consultoria de RH para empresas que querem desenvolver suas equipes.</p>
                             </div>
                             <div class="bg-gray-50 p-6 rounded-xl text-center">
                                 <h3 class="font-bold text-gray-800 mb-2">Missão</h3>
-                                <p class="text-gray-600 text-sm">Ofertar serviços personalizados para o desenvolvimento do talento humano.</p>
+                                <p class="text-gray-600 text-sm">Ajudar empresas a contratar, estruturar e desenvolver equipes melhores.</p>
                             </div>
                         </div>
                     </div>
@@ -664,19 +738,19 @@
                             <ul class="space-y-4">
                                 <li class="flex items-start">
                                     <svg class="w-6 h-6 mr-3 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
-                                    <span><strong>Metodologia validada:</strong> Processos estruturados com base em competências.</span>
+                                    <span><strong>Seleção por competências.</strong> O perfil da vaga orienta a análise dos candidatos.</span>
                                 </li>
                                 <li class="flex items-start">
                                     <svg class="w-6 h-6 mr-3 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
-                                    <span><strong>Resultados comprovados:</strong> +200 profissionais recolocados.</span>
+                                    <span><strong>Consultoria em RH.</strong> As prioridades do negócio orientam a revisão de políticas e processos.</span>
                                 </li>
                                 <li class="flex items-start">
                                     <svg class="w-6 h-6 mr-3 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
-                                    <span><strong>Atendimento personalizado:</strong> Suporte próximo e exclusivo.</span>
+                                    <span><strong>Atendimento online.</strong> Sua empresa pode conversar com a RGA de qualquer região do Brasil.</span>
                                 </li>
                                 <li class="flex items-start">
                                     <svg class="w-6 h-6 mr-3 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
-                                    <span><strong>Garantia de qualidade:</strong> Reposição de candidatos em até 30 dias.</span>
+                                    <span><strong>Acompanhamento da seleção.</strong> A RGA apresenta os perfis analisados e acompanha o retorno da sua empresa.</span>
                                 </li>
                             </ul>
                         </div>
@@ -685,31 +759,43 @@
             </div>
         </section>
 
-        <section id="anuncios" class="py-24 bg-gray-50" aria-labelledby="anuncios-title">
+
+        <section id="faq" class="py-20 bg-gray-50" aria-labelledby="faq-title">
             <div class="container mx-auto px-6">
-                <div class="text-center mb-16">
-                    <h2 id="anuncios-title" class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Anúncios de Vagas</h2>
-                    <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-                        Confira as oportunidades disponíveis e candidate-se para fazer parte das melhores empresas.
-                    </p>
-                </div>
-                
-                <div id="anuncios-container" class="bg-white rounded-2xl shadow-lg overflow-hidden">
-                    <div class="text-center py-12">
-                        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto"></div>
-                        <p class="mt-4 text-gray-600">Carregando anúncios...</p>
+                <div class="max-w-4xl mx-auto">
+                    <h2 id="faq-title" class="text-3xl md:text-4xl font-bold text-gray-800 mb-8">Perguntas frequentes</h2>
+                    <div class="space-y-4">
+                        <details class="rounded-xl border border-gray-200 bg-white">
+                            <summary class="cursor-pointer rounded-xl p-4 font-semibold text-gray-800 hover:text-indigo-700 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-700">A RGA atende empresas de todo o Brasil?</summary>
+                            <p class="px-4 pb-4 text-gray-700 leading-relaxed">Sim. A RGA oferece atendimento online em todo o Brasil. Informe a localização da sua empresa para conversarmos sobre o formato adequado à sua demanda.</p>
+                        </details>
+                        <details class="rounded-xl border border-gray-200 bg-white">
+                            <summary class="cursor-pointer rounded-xl p-4 font-semibold text-gray-800 hover:text-indigo-700 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-700">Posso contratar para uma demanda pontual?</summary>
+                            <p class="px-4 pb-4 text-gray-700 leading-relaxed">Sim. Podemos avaliar uma demanda específica, como uma vaga, e definir o escopo na proposta.</p>
+                        </details>
+                        <details class="rounded-xl border border-gray-200 bg-white">
+                            <summary class="cursor-pointer rounded-xl p-4 font-semibold text-gray-800 hover:text-indigo-700 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-700">Como funciona a reposição em processos seletivos?</summary>
+                            <p class="px-4 pb-4 text-gray-700 leading-relaxed">A reposição depende do serviço contratado. Quando aplicável, consulte as condições na proposta e no contrato.</p>
+                        </details>
+                        <details class="rounded-xl border border-gray-200 bg-white">
+                            <summary class="cursor-pointer rounded-xl p-4 font-semibold text-gray-800 hover:text-indigo-700 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-700">Minha empresa ainda não tem RH. A RGA pode ajudar?</summary>
+                            <p class="px-4 pb-4 text-gray-700 leading-relaxed">Podemos conversar sobre as rotinas que sua empresa já tem e avaliar quais processos ou políticas de RH fazem sentido estruturar primeiro.</p>
+                        </details>
+                        <details class="rounded-xl border border-gray-200 bg-white">
+                            <summary class="cursor-pointer rounded-xl p-4 font-semibold text-gray-800 hover:text-indigo-700 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-indigo-700">Como solicito uma proposta?</summary>
+                            <p class="px-4 pb-4 text-gray-700 leading-relaxed">Escolha o WhatsApp no serviço de seu interesse ou <a href="#contato" class="font-semibold text-indigo-700 underline">preencha o formulário de contato</a>. Conte sobre sua empresa e a necessidade que quer discutir.</p>
+                        </details>
                     </div>
                 </div>
-                
-  
+            </div>
         </section>
 
         <section id="contato" class="py-24 bg-white" aria-labelledby="contact-title">
             <div class="container mx-auto px-6">
                 <div class="text-center mb-16">
-                    <h2 id="contact-title" class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Solicite seu Diagnóstico</h2>
+                    <h2 id="contact-title" class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Como podemos ajudar sua empresa?</h2>
                     <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-                        Preencha o formulário e receba um contato em até 24h.
+                        Conte o que sua empresa precisa para contratar, estruturar ou desenvolver sua equipe.
                     </p>
                 </div>
                 
@@ -725,8 +811,9 @@
                                         </svg>
                                     </div>
                                     <div>
-                                        <h4 class="font-semibold text-gray-800 mb-1">Telefone / WhatsApp</h4>
-                                        <a href="tel:+5521978977392" class="text-gray-600 hover:text-indigo-600 transition">(21) 97897-7392</a>
+                                        <h4 class="font-semibold text-gray-800">Atendimento a empresas</h4>
+                                        <a href="tel:+5521978977392" class="contact-channel text-gray-700 underline hover:text-indigo-600">Ligar: (21) 97897-7392</a>
+                                        <a href="https://wa.me/5521978977392?text=Ol%C3%A1%21%20Gostaria%20de%20conhecer%20as%20solu%C3%A7%C3%B5es%20da%20RGA%20para%20minha%20empresa.%20Podemos%20conversar%20sobre%20nossas%20necessidades%20de%20RH%3F" target="_blank" rel="noopener noreferrer" class="contact-channel text-indigo-700 font-semibold underline">WhatsApp para empresas</a>
                                     </div>
                                 </div>
                                 
@@ -760,73 +847,89 @@
                     
                     <div class="bg-gray-50 p-8 rounded-2xl">
                         <form id="contactForm" action="https://formspree.io/f/mnngbjkg" method="POST" class="space-y-6">
-                            <div class="honeypot">
-                                <label for="website">Website (deixe em branco):</label>
-                                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                            <div class="honeypot" aria-hidden="true">
+                                <label for="contact-gotcha">Website (deixe em branco)</label>
+                                <input type="text" id="contact-gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
                             </div>
-                            
-                            <input type="hidden" id="cf-turnstile-response" name="cf-turnstile-response" value="">
-                            
+                            <input type="hidden" id="contact-turnstile-response" name="cf-turnstile-response">
+
                             <div class="grid md:grid-cols-2 gap-6">
                                 <div>
-                                    <label class="block text-sm font-medium text-gray-700 mb-2">Nome *</label>
-                                    <input type="text" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
+                                    <label for="contact-name" class="block text-sm font-medium text-gray-700 mb-2">Nome *</label>
+                                    <input type="text" id="contact-name" name="name" autocomplete="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-medium text-gray-700 mb-2">Empresa</label>
-                                    <input type="text" name="company" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
+                                    <label for="contact-company" class="block text-sm font-medium text-gray-700 mb-2">Empresa *</label>
+                                    <input type="text" id="contact-company" name="company" autocomplete="organization" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
                                 </div>
                             </div>
-                            
+
                             <div class="grid md:grid-cols-2 gap-6">
                                 <div>
-                                    <label class="block text-sm font-medium text-gray-700 mb-2">E-mail *</label>
-                                    <input type="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
+                                    <label for="contact-phone" class="block text-sm font-medium text-gray-700 mb-2">Telefone ou WhatsApp *</label>
+                                    <input type="tel" id="contact-phone" name="phone" autocomplete="tel" inputmode="tel" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-medium text-gray-700 mb-2">WhatsApp</label>
-                                    <input type="tel" name="phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition" placeholder="(21) 99999-9999">
+                                    <label for="contact-email" class="block text-sm font-medium text-gray-700 mb-2">E-mail (opcional)</label>
+                                    <input type="email" id="contact-email" name="email" autocomplete="email" inputmode="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
                                 </div>
                             </div>
-                            
-                            <div class="grid md:grid-cols-2 gap-6">
-                                <div>
-                                    <label class="block text-sm font-medium text-gray-700 mb-2">Maior Desafio *</label>
-                                    <select name="challenge" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent bg-white">
-                                        <option value="">Selecione...</option>
-                                        <option value="turnover">Turnover Alto</option>
-                                        <option value="tempo">Tempo de Contratação</option>
-                                        <option value="qualidade">Qualidade dos Candidatos</option>
-                                        <option value="cultura">Alinhamento Cultural</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label class="block text-sm font-medium text-gray-700 mb-2">Urgência *</label>
-                                    <select name="urgency" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent bg-white">
-                                        <option value="">Selecione...</option>
-                                        <option value="imediata">Imediata (1-2 semanas)</option>
-                                        <option value="30dias">Próximos 30 dias</option>
-                                        <option value="60dias">Próximos 60 dias</option>
-                                        <option value="planejamento">Apenas planejamento</option>
-                                    </select>
-                                </div>
-                            </div>
-                            
+
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-2">Mensagem *</label>
-                                <textarea name="message" rows="4" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition" placeholder="Conte-nos sobre suas necessidades..."></textarea>
+                                <label for="contact-challenge" class="block text-sm font-medium text-gray-700 mb-2">Em que podemos ajudar? *</label>
+                                <select id="contact-challenge" name="challenge" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent bg-white">
+                                    <option value="" disabled selected>Selecione uma opção</option>
+                                    <option value="recrutamento">Recrutamento e seleção</option>
+                                    <option value="estruturacao">Estruturação de RH</option>
+                                    <option value="desenvolvimento">Desenvolvimento de equipes</option>
+                                    <option value="parceria-mensal">Parceria mensal</option>
+                                    <option value="orientacao">Orientação sobre a necessidade da empresa</option>
+                                </select>
                             </div>
-                            
-                            <div class="cf-turnstile" data-sitekey="0x4AAAAAAB5deTQyj8cB4syY" data-callback="onTurnstileSuccess"></div>
-                            
-                            <div id="form-status" class="hidden p-4 rounded-lg text-center" role="status" aria-live="polite"></div>
-                            
+
+                            <div>
+                                <label for="contact-message" class="block text-sm font-medium text-gray-700 mb-2">Mensagem (opcional)</label>
+                                <textarea id="contact-message" name="message" rows="4" aria-describedby="contact-purpose" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"></textarea>
+                            </div>
+
+                            <p id="contact-purpose" class="text-sm text-gray-600">Usamos os dados para responder à sua solicitação empresarial. Evite incluir dados sensíveis ou de terceiros.</p>
+
+                            <div>
+                                <div id="contact-turnstile" data-sitekey="0x4AAAAAAB5deTQyj8cB4syY"></div>
+                                <p id="contact-captcha-status" class="text-sm text-gray-700" role="status" aria-live="polite"></p>
+                                <button type="button" id="contact-captcha-retry" hidden class="mt-2 text-sm font-semibold text-indigo-700 underline">Tentar verificação novamente</button>
+                            </div>
+
+                            <p id="form-status" class="text-sm font-medium text-gray-800" role="status" aria-live="polite"></p>
+
                             <button type="submit" id="submit-btn" disabled class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-4 px-6 rounded-lg font-semibold hover:from-indigo-700 hover:to-purple-700 transition transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg">
-                                Quero fortalecer minha equipe
+                                Solicitar atendimento empresarial
                             </button>
+
+                            <p class="text-center text-sm">
+                                <a id="contact-whatsapp" href="https://wa.me/5521978977392" class="font-semibold text-indigo-700 underline">Falar com a RGA pelo WhatsApp</a>
+                            </p>
                         </form>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <section id="anuncios" class="py-12 md:py-20 bg-gray-50" aria-labelledby="anuncios-title">
+            <div class="container mx-auto px-4 sm:px-6">
+                <div class="text-center mb-6 md:mb-10">
+                    <h2 id="anuncios-title" class="text-3xl md:text-5xl font-bold text-gray-800 mb-3">Vagas e candidaturas</h2>
+                    <p class="text-gray-600">Consulte as vagas disponíveis ou envie seu currículo pelo formulário de candidatura.</p>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-3 mb-4">
+                    <a id="candidatura" href="https://docs.google.com/forms/d/e/1FAIpQLSf7QR3UMlsnj3kpwwsyOv9-53mWzAn8w-dKWOsIIj3qi5-XYQ/viewform?usp=dialog" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center min-h-[44px] px-4 py-2 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white font-semibold">Enviar currículo</a>
+                    <button id="atualizar-vagas" type="button" hidden aria-controls="anuncios-container"
+                            class="min-h-[44px] px-4 py-2 rounded-lg border border-indigo-700 text-indigo-700 font-semibold hover:bg-indigo-50 aria-disabled:opacity-60">Carregar vagas</button>
+                </div>
+                <p id="vagas-status" role="status" class="text-center text-gray-700"></p>
+                <div id="anuncios-container"></div>
             </div>
         </section>
     </main>
@@ -836,14 +939,14 @@
             <div class="grid md:grid-cols-4 gap-12 mb-12">
                 <div class="md:col-span-2">
                     <div class="flex items-center space-x-3 mb-6">
-                        <img src="logo.png" alt="Logo da RGA Consultoria" class="h-12 w-auto">
+                        <img src="logo.png" alt="Logo da RGA Consultoria" width="828" height="778" loading="lazy" class="h-12 w-auto">
                         <div>
                             <h3 class="text-xl font-bold">RGA Consultoria</h3>
                             <p class="text-sm text-gray-400">Recursos Humanos</p>
                         </div>
                     </div>
                     <p class="text-gray-400 mb-6 leading-relaxed">
-                        Conectando talentos e construindo futuros através de soluções inovadoras em Recursos Humanos.
+                        Ajudamos empresas a contratar, estruturar e desenvolver equipes melhores, com soluções de RH alinhadas às necessidades de cada negócio.
                     </p>
                     <div class="space-y-2 text-sm text-gray-400">
                         <p><strong class="text-white">CNPJ:</strong> 55.534.852/0001-50</p>
@@ -856,8 +959,8 @@
                         <li><a href="#inicio" class="hover:text-white transition">Início</a></li>
                         <li><a href="#servicos" class="hover:text-white transition">Serviços</a></li>
                         <li><a href="#metodologia" class="hover:text-white transition">Metodologia</a></li>
-                        <li><a href="#anuncios" class="hover:text-white transition">Anúncios</a></li>
-                        <li><a href="#contato" class="hover:text-white transition">Contato</a></li>
+                        <li><a href="#contato" class="hover:text-white transition">Contato para empresas</a></li>
+                        <li><a href="#anuncios" class="hover:text-white transition">Estou procurando emprego</a></li>
                     </ul>
                 </div>
                 
@@ -874,103 +977,192 @@
                 <div class="flex flex-col md:flex-row justify-between items-center text-gray-400 text-sm">
                     <p>&copy; 2024 RGA Consultoria de RH. Todos os direitos reservados.</p>
                     <div class="flex space-x-6 mt-4 md:mt-0">
-                        <a href="#" class="hover:text-white transition">Privacidade</a>
-                        <a href="#" class="hover:text-white transition">Termos</a>
                     </div>
                 </div>
             </div>
         </div>
     </footer>
 
-    <a id="floatingWhatsapp" href="https://wa.me/5521978977392?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20como%20a%20RGA%20pode%20ajudar%20minha%20empresa%20a%20ter%20uma%20equipe%20melhor."
-       target="_blank" 
-       rel="noopener noreferrer"
-       class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 bg-green-500 hover:bg-green-600 text-white py-3 px-5 rounded-full shadow-2xl transition-all duration-300 transform hover:scale-110 z-50 flex items-center animate-bounce"
-       style="animation-duration: 2s;">
-        <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 24 24">
+    <a id="floatingWhatsapp" href="https://wa.me/5521978977392?text=Ol%C3%A1%21%20Gostaria%20de%20conhecer%20as%20solu%C3%A7%C3%B5es%20da%20RGA%20para%20minha%20empresa.%20Podemos%20conversar%20sobre%20nossas%20necessidades%20de%20RH%3F"
+       target="_blank" rel="noopener noreferrer" hidden aria-label="Falar com consultor pelo WhatsApp"
+       class="items-center gap-2 text-white py-2 px-4 rounded-full shadow-lg z-40">
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
         </svg>
-        <span class="font-bold">Falar com especialista</span>
+        <span class="font-bold">Falar com consultor</span>
     </a>
 
 
     <script>
-        // Menu Mobile
         const menuBtn = document.getElementById('menuBtn');
         const mobileMenu = document.getElementById('mobileMenu');
-        menuBtn.addEventListener('click', function() {
-            const isOpen = !mobileMenu.classList.contains('hidden');
-            mobileMenu.classList.toggle('hidden');
-            menuBtn.setAttribute('aria-expanded', String(!isOpen));
-        });
 
-        // Smooth Scroll
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.getElementById(this.getAttribute('href').substring(1));
-                if (target) {
-                    window.scrollTo({
-                        top: target.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
-                    mobileMenu.classList.add('hidden');
-                    menuBtn.setAttribute('aria-expanded', 'false');
-                }
-            });
+        function setMobileMenu(open) {
+            mobileMenu.hidden = !open;
+            menuBtn.setAttribute('aria-expanded', String(open));
+        }
+
+        menuBtn.hidden = false;
+        menuBtn.addEventListener('click', () => setMobileMenu(mobileMenu.hidden));
+        mobileMenu.addEventListener('click', (event) => {
+            if (event.target.closest('a[href^="#"]')) {
+                setMobileMenu(false);
+            }
+        });
+        menuBtn.closest('nav').addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !mobileMenu.hidden) {
+                setMobileMenu(false);
+                menuBtn.focus();
+            }
+        });
+        window.matchMedia('(min-width: 1024px)').addEventListener?.('change', (event) => {
+            if (event.matches) setMobileMenu(false);
         });
 
         // Cloudflare & Form Logic
-        let turnstileToken = null;
-        window.onTurnstileSuccess = function(token) {
-            turnstileToken = token;
-            document.getElementById('cf-turnstile-response').value = token;
-            document.getElementById('submit-btn').disabled = false;
-        };
+        {
+            const form = document.getElementById('contactForm');
+            const submit = document.getElementById('submit-btn');
+            const submitLabel = submit.textContent.trim();
+            const formStatus = document.getElementById('form-status');
+            const captchaStatus = document.getElementById('contact-captcha-status');
+            const retry = document.getElementById('contact-captcha-retry');
+            const captcha = document.getElementById('contact-turnstile');
+            const responseField = document.getElementById('contact-turnstile-response');
+            const turnstileScript = document.getElementById('turnstile-api');
 
-        const form = document.getElementById('contactForm');
-        const statusDiv = document.getElementById('form-status');
+            let sending = false;
+            let widgetId = null;
+            let challengeVersion = 0;
+            let captchaTimer;
 
-        form.addEventListener("submit", async function(event) {
-            event.preventDefault();
-            
-            if (!turnstileToken) {
-                statusDiv.innerHTML = "❌ Valide o captcha de segurança.";
-                statusDiv.className = "text-red-700 bg-red-50 p-4 rounded-lg border border-red-200 text-center";
-                statusDiv.classList.remove('hidden');
-                return;
+            function updateSubmit() {
+                submit.disabled = sending || !responseField.value;
             }
 
-            const btn = document.getElementById('submit-btn');
-            const originalText = btn.innerText;
-            btn.disabled = true;
-            btn.innerText = "Enviando...";
+            function invalidateChallenge() {
+                challengeVersion += 1;
+                responseField.value = '';
+                clearTimeout(captchaTimer);
+                updateSubmit();
+            }
 
-            const data = new FormData(form);
+            function showCaptchaIssue(message) {
+                captchaStatus.textContent = message;
+                retry.hidden = !window.turnstile;
+            }
 
-            try {
-                const response = await fetch(form.action, {
-                    method: form.method,
-                    body: data,
-                    headers: { 'Accept': 'application/json' }
-                });
+            function renderCaptcha() {
+                invalidateChallenge();
+                retry.hidden = true;
+                captchaStatus.textContent = 'Aguardando a verificação de segurança.';
+                const version = challengeVersion;
 
-                if (response.ok) {
-                    statusDiv.innerHTML = "✅ Recebemos sua solicitação! Entraremos em contato em breve.";
-                    statusDiv.className = "text-green-700 bg-green-50 p-4 rounded-lg border border-green-200 text-center";
-                    form.reset();
-                    if(window.turnstile) window.turnstile.reset();
-                } else {
-                    throw new Error('Erro no envio');
+                function onCaptchaIssue(message) {
+                    if (version === challengeVersion) {
+                        invalidateChallenge();
+                        showCaptchaIssue(message);
+                    }
+                    return true;
                 }
-            } catch (error) {
-                statusDiv.innerHTML = "❌ Erro ao enviar. Tente novamente ou chame no WhatsApp.";
-                statusDiv.className = "text-red-700 bg-red-50 p-4 rounded-lg border border-red-200 text-center";
-                btn.disabled = false;
-                btn.innerText = originalText;
+
+                captchaTimer = setTimeout(() => {
+                    showCaptchaIssue('A verificação está demorando. Você pode tentar novamente ou usar o WhatsApp.');
+                }, 30000);
+
+                try {
+                    if (widgetId !== null) {
+                        window.turnstile.remove(widgetId);
+                        widgetId = null;
+                    }
+                    // Cada widget tem callbacks próprios para ignorar respostas de um desafio anterior.
+                    widgetId = window.turnstile.render(captcha, {
+                        sitekey: captcha.dataset.sitekey,
+                        size: 'compact',
+                        'response-field': false,
+                        retry: 'never',
+                        'refresh-expired': 'never',
+                        'refresh-timeout': 'never',
+                        callback(token) {
+                            if (version !== challengeVersion) return;
+                            if (!token) {
+                                onCaptchaIssue('Verificação incompleta. Tente novamente ou use o WhatsApp.');
+                                return;
+                            }
+                            clearTimeout(captchaTimer);
+                            responseField.value = token;
+                            captchaStatus.textContent = '';
+                            retry.hidden = true;
+                            updateSubmit();
+                        },
+                        'expired-callback': () => onCaptchaIssue('A verificação expirou. Tente novamente ou use o WhatsApp.'),
+                        'error-callback': () => onCaptchaIssue('Falha na verificação. Tente novamente ou use o WhatsApp.'),
+                        'timeout-callback': () => onCaptchaIssue('O tempo da verificação terminou. Tente novamente ou use o WhatsApp.')
+                    });
+                } catch {
+                    onCaptchaIssue('A verificação está indisponível. Tente novamente ou use o WhatsApp.');
+                }
             }
-            statusDiv.classList.remove('hidden');
-        });
+
+            function onTurnstileUnavailable() {
+                clearTimeout(captchaTimer);
+                showCaptchaIssue('A verificação está indisponível. Recarregue a página ou use o WhatsApp.');
+            }
+
+            // O script defer executa depois que os listeners abaixo estiverem prontos.
+            captchaStatus.textContent = 'Carregando a verificação de segurança.';
+            captchaTimer = setTimeout(onTurnstileUnavailable, 10000);
+            turnstileScript.addEventListener('load', () => {
+                if (window.turnstile) renderCaptcha();
+                else onTurnstileUnavailable();
+            });
+            turnstileScript.addEventListener('error', onTurnstileUnavailable);
+            retry.addEventListener('click', renderCaptcha);
+
+            form.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                if (sending) return;
+                if (!responseField.value) {
+                    formStatus.textContent = 'Conclua a verificação de segurança ou use o WhatsApp.';
+                    return;
+                }
+
+                sending = true;
+                submit.disabled = true;
+                submit.textContent = 'Enviando...';
+                formStatus.textContent = 'Enviando sua solicitação.';
+                retry.hidden = true;
+
+                const controller = new AbortController();
+                const requestTimeout = setTimeout(() => controller.abort(), 20000);
+                try {
+                    const data = new FormData(form);
+                    invalidateChallenge();
+                    if (!data.get('email').trim()) data.delete('email');
+
+                    const response = await fetch(form.action, {
+                        method: form.method,
+                        body: data,
+                        headers: { Accept: 'application/json' },
+                        signal: controller.signal
+                    });
+
+                    if (response.ok) {
+                        form.reset();
+                        formStatus.textContent = 'Recebemos sua solicitação. A RGA entrará em contato.';
+                    } else {
+                        formStatus.textContent = 'O envio não foi aceito. Tente novamente ou fale com a RGA pelo WhatsApp.';
+                    }
+                } catch {
+                    formStatus.textContent = 'Não foi possível confirmar o envio. Fale com a RGA pelo WhatsApp ou tente novamente.';
+                } finally {
+                    clearTimeout(requestTimeout);
+                    submit.textContent = submitLabel;
+                    sending = false;
+                    renderCaptcha();
+                }
+            });
+        }
 
         // Animations
         const observer = new IntersectionObserver((entries) => {
@@ -983,233 +1175,134 @@
 
         document.querySelectorAll('.stat-card, .premium-card, .methodology-step, .fade-in').forEach(el => observer.observe(el));
 
-        // Evita que o botão flutuante cubra o formulário ou informações do rodapé no mobile.
-        const floatingWhatsapp = document.getElementById('floatingWhatsapp');
-        const floatingSafeZones = document.querySelectorAll('#contato, footer');
-        const floatingObserver = new IntersectionObserver((entries) => {
-            const shouldHide = entries.some(entry => entry.isIntersecting);
-            floatingWhatsapp.classList.toggle('hidden', shouldHide);
-        }, { threshold: 0.08 });
-        floatingSafeZones.forEach(zone => floatingObserver.observe(zone));
     </script>
 
-<script>
-  // CONFIGURAÇÃO OPEN SHEET (Só ajuste aqui)
-// ============================================
-// ATENÇÃO: Substitua os valores abaixo pelos SEUS dados!
-// 1. Obtenha o ID da sua planilha da URL: .../d/e/SEU_ID_AQUI/pub...
-// 2. Use o nome exato da aba da sua planilha (padrão é "Sheet1")
-const OPEN_SHEET_ID = '1n_HcXTihF3XmB9Hjvz6qT-b89adjTqaFidksHzgleR0';
-const SHEET_NAME = 'site'; // Ou "Vagas" se for o nome da sua aba
-const FORMS_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSf7QR3UMlsnj3kpwwsyOv9-53mWzAn8w-dKWOsIIj3qi5-XYQ/viewform?usp=dialog';
+    <script>
+        (() => {
+            const floatingWhatsapp = document.getElementById('floatingWhatsapp');
+            const protectedZones = document.querySelectorAll('#contato, #anuncios, footer');
 
-const API_URL = `https://opensheet.elk.sh/${OPEN_SHEET_ID}/${SHEET_NAME}`;
+            function updateFloatingWhatsapp() {
+                floatingWhatsapp.hidden = Array.from(protectedZones).some((zone) => {
+                    const { top, bottom } = zone.getBoundingClientRect();
+                    return top < window.innerHeight && bottom > 0;
+                });
+            }
 
-// ============================================
-// FUNÇÃO PRINCIPAL - CARREGAR VAGAS
-// ============================================
-async function carregarVagas() {
-    const container = document.getElementById('anuncios-container');
-    
-    // Mostrar loader
-    container.innerHTML = criarLoader();
-    
-    try {
-        console.log('📡 Buscando dados da API OpenSheet...');
-        
-        // Fetch com timeout
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 10000);
-        
-        const response = await fetch(API_URL, { signal: controller.signal });
-        clearTimeout(timeoutId);
-        
-        if (!response.ok) {
-            throw new Error(`Erro HTTP ${response.status}`);
-        }
-        
-        const dados = await response.json();
-        console.log(`✅ ${dados.length} registros recebidos`);
-        
-        // Filtrar vagas com status "OK"
-        const vagasAtivas = filtrarVagasAtivas(dados);
-        console.log(`🎯 ${vagasAtivas.length} vagas ativas encontradas`);
-        
-        // Renderizar
-        if (vagasAtivas.length > 0) {
-            renderizarVagas(container, vagasAtivas);
-        } else {
-            mostrarSemVagas(container);
-        }
-        
-    } catch (error) {
-        console.error('❌ Erro ao carregar vagas:', error);
-        mostrarErro(container, error.message);
-    }
-}
+            updateFloatingWhatsapp();
+            if ('IntersectionObserver' in window) {
+                const floatingObserver = new IntersectionObserver(updateFloatingWhatsapp);
+                protectedZones.forEach((zone) => floatingObserver.observe(zone));
+            } else {
+                window.addEventListener('scroll', updateFloatingWhatsapp, { passive: true });
+                window.addEventListener('resize', updateFloatingWhatsapp);
+                window.addEventListener('load', updateFloatingWhatsapp);
+            }
+        })();
 
-// ============================================
-// FUNÇÕES DE LÓGICA
-// ============================================
-function filtrarVagasAtivas(dados) {
-    // A coluna "SITE" deve conter "OK" (em maiúsculas)
-    return dados.filter(item => {
-        const status = (item['SITE'] || '').toString().toUpperCase().trim();
-        return status === 'OK';
-    });
-}
+        (() => {
+            const OPEN_SHEET_ID = '1n_HcXTihF3XmB9Hjvz6qT-b89adjTqaFidksHzgleR0';
+            const SHEET_NAME = 'site';
+            const API_URL = `https://opensheet.elk.sh/${OPEN_SHEET_ID}/${SHEET_NAME}`;
+            const jobs = document.getElementById('anuncios');
+            const container = document.getElementById('anuncios-container');
+            const status = document.getElementById('vagas-status');
+            const button = document.getElementById('atualizar-vagas');
+            const formsUrl = document.getElementById('candidatura').href;
+            let loading = false;
+            let proximityObserver;
 
-// ============================================
-// FUNÇÕES DE RENDERIZAÇÃO (mantenha seu CSS)
-// ============================================
-function criarLoader() {
-    return `
-        <div class="text-center py-12">
-            <div class="inline-flex items-center justify-center">
-                <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-indigo-600"></div>
-                <span class="ml-3 text-gray-700 font-medium">Carregando vagas disponíveis...</span>
-            </div>
-        </div>
-    `;
-}
+            async function carregarVagas() {
+                if (loading) return;
+                loading = true;
+                proximityObserver?.disconnect();
+                button.setAttribute('aria-disabled', 'true');
+                status.textContent = 'Carregando vagas…';
 
-function mostrarSemVagas(container) {
-    container.innerHTML = `
-        <div class="text-center py-12 bg-white rounded-xl border border-gray-200 shadow-sm">
-            <div class="text-4xl mb-4">📭</div>
-            <p class="text-gray-700 font-medium text-lg">Nenhuma vaga aberta no momento.</p>
-            <p class="text-gray-500 mt-2 text-sm">Novas oportunidades em breve!</p>
-            <a href="${FORMS_URL}" target="_blank" rel="noopener noreferrer"
-               class="inline-block mt-6 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-300">
-               Deixar currículo no banco de talentos
-            </a>
-        </div>
-    `;
-}
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 10000);
 
-function renderizarVagas(container, vagas) {
-    let html = `
-        <div class="overflow-x-auto rounded-xl border border-gray-200 shadow-sm">
-            <table class="jobs-table">
-                <thead>
-                    <tr>
-                        <th class="text-left">Cliente</th>
-                        <th class="text-left">Cargo</th>
-                        <th class="text-left">Local</th>
-                        <th class="text-left">Remuneração</th>
-                        <th class="text-center">Ação</th>
-                    </tr>
-                </thead>
-                <tbody>`;
-    
-    vagas.forEach((vaga, index) => {
-        // Limpar e formatar os dados
-        const cliente = formatarTexto(vaga['Cliente'] || '');
-        const cargo = formatarTexto(vaga['Cargo'] || '');
-        const local = formatarTexto(vaga['Local'] || 'Manaus/AM');
-        const salario = formatarTexto(vaga['Salário, Local, etc'] || 'A combinar');
-        
-        html += `
-            <tr class="${index % 2 === 0 ? 'bg-white' : 'bg-gray-50'} hover:bg-indigo-50 transition-colors">
-                <td data-label="Cliente" class="font-medium text-gray-900">${escapeHTML(cliente)}</td>
-                <td data-label="Cargo" class="font-semibold text-gray-800">${escapeHTML(cargo)}</td>
-                <td data-label="Local" class="text-gray-700">${escapeHTML(local)}</td>
-                <td data-label="Remuneração" class="text-gray-700">${escapeHTML(salario)}</td>
-                <td data-label="Ação" class="text-center">
-                    <a href="${FORMS_URL}" target="_blank" rel="noopener noreferrer"
-                       class="inline-block apply-btn bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700">
-                       Candidate-se
-                    </a>
-                </td>
-            </tr>`;
-    });
-    
-    html += `
-                </tbody>
-            </table>
-        </div>
-        
-        <div class="mt-8 text-center">
-            <p class="text-gray-600 text-sm mb-4">Encontrou uma vaga do seu interesse?</p>
-            <a href="${FORMS_URL}" target="_blank" rel="noopener noreferrer"
-               class="inline-block bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-lg transition duration-300 shadow-md hover:shadow-lg">
-               🚀 Cadastrar Currículo Agora
-            </a>
-        </div>`;
-    
-    container.innerHTML = html;
-}
+                try {
+                    const response = await fetch(API_URL, { signal: controller.signal });
+                    if (!response.ok) throw new Error('Falha ao consultar vagas');
 
-function mostrarErro(container, mensagem) {
-    container.innerHTML = `
-        <div class="text-center py-12 bg-gradient-to-br from-red-50 to-orange-50 rounded-xl border border-red-200 shadow-sm">
-            <div class="text-5xl mb-4">⚠️</div>
-            <p class="text-red-600 font-bold text-xl mb-3">Ops! Sistema temporariamente indisponível</p>
-            <p class="text-gray-700 mb-6">Não foi possível carregar a lista de vagas no momento. Este canal é exclusivo para candidatos em busca de oportunidades.</p>
-            <div class="space-y-4 max-w-md mx-auto">
-                <a href="${FORMS_URL}" target="_blank" rel="noopener noreferrer"
-                   class="block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-6 rounded-lg transition duration-300 shadow-lg hover:shadow-xl">
-                   📝 Quero me candidatar a uma vaga
-                </a>
-                <a href="https://wa.me/5521978977392?text=Ol%C3%A1%21%20Estou%20buscando%20uma%20vaga%20e%20gostaria%20de%20saber%20sobre%20as%20oportunidades%20dispon%C3%ADveis."
-                   target="_blank" rel="noopener noreferrer"
-                   class="block bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-6 rounded-lg transition duration-300 shadow-lg hover:shadow-xl">
-                   💬 Falar com recrutador sobre vagas
-                </a>
-            </div>
-            <p class="text-gray-500 text-sm mt-6">${escapeHTML(mensagem.substring(0, 150))}</p>
-        </div>
-    `;
-}
+                    const dados = await response.json();
+                    if (!Array.isArray(dados)) throw new Error('Formato de vagas inválido');
 
-// ============================================
-// FUNÇÕES UTILITÁRIAS
-// ============================================
-function formatarTexto(texto) {
-    if (!texto || typeof texto !== 'string') return '';
-    return texto
-        .replace(/[\n\r\t]/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim()
-        .substring(0, 150);
-}
+                    const vagas = dados.filter((item) => String(item?.SITE ?? '').trim().toUpperCase() === 'OK');
+                    if (vagas.length) renderizarVagas(vagas);
+                    else container.replaceChildren();
 
-function escapeHTML(texto) {
-    if (!texto) return '';
-    const div = document.createElement('div');
-    div.textContent = texto;
-    return div.innerHTML;
-}
+                    status.textContent = vagas.length ? 'Vagas atualizadas.' : 'Nenhuma vaga aberta no momento.';
+                    button.textContent = 'Atualizar vagas';
+                } catch {
+                    container.replaceChildren();
+                    status.textContent = 'Não foi possível carregar as vagas. Você pode tentar novamente ou enviar seu currículo pelo formulário de candidatura.';
+                    button.textContent = 'Tentar novamente';
+                } finally {
+                    clearTimeout(timeoutId);
+                    loading = false;
+                    button.removeAttribute('aria-disabled');
+                }
+            }
 
-// ============================================
-// INICIALIZAÇÃO
-// ============================================
-document.addEventListener('DOMContentLoaded', carregarVagas);
+            function formatarTexto(texto) {
+                if (typeof texto !== 'string') return '';
+                return texto.replace(/\s+/g, ' ').trim().slice(0, 150);
+            }
 
-// Adiciona botão flutuante para atualizar
-document.addEventListener('DOMContentLoaded', function() {
-    const botao = document.createElement('button');
-    botao.id = 'atualizar-vagas';
-    botao.className = 'fixed bottom-24 left-6 bg-gradient-to-r from-indigo-500 to-purple-500 text-white p-3 rounded-full shadow-lg hover:shadow-xl transition transform hover:scale-110 z-40 hidden md:block';
-    botao.innerHTML = '🔄';
-    botao.title = 'Atualizar lista de vagas';
-    botao.addEventListener('click', () => {
-        botao.style.transform = 'rotate(360deg)';
-        botao.style.transition = 'transform 0.5s';
-        carregarVagas();
-        setTimeout(() => {
-            botao.style.transform = '';
-        }, 500);
-    });
-    document.body.appendChild(botao);
-});
-</script>
+            function escapeHTML(texto) {
+                const div = document.createElement('div');
+                div.textContent = texto;
+                return div.innerHTML;
+            }
 
-    <button id="backToTop" class="fixed bottom-24 right-6 bg-gradient-to-r from-indigo-600 to-purple-600 text-white p-3 rounded-full shadow-lg hover:shadow-xl transition transform hover:scale-110 z-40 hidden" aria-label="Voltar ao topo">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
-        </svg>
-    </button>
+            function renderizarVagas(vagas) {
+                const linhas = vagas.map((vaga) => {
+                    const cliente = formatarTexto(vaga.Cliente);
+                    const cargo = formatarTexto(vaga.Cargo);
+                    const local = formatarTexto(vaga.Local) || 'Local a confirmar';
+                    const salario = formatarTexto(vaga['Salário, Local, etc']) || 'A combinar';
+                    return `
+                        <tr>
+                            <td data-label="Cliente" class="font-medium">${escapeHTML(cliente)}</td>
+                            <td data-label="Cargo" class="font-semibold">${escapeHTML(cargo)}</td>
+                            <td data-label="Local">${escapeHTML(local)}</td>
+                            <td data-label="Remuneração">${escapeHTML(salario)}</td>
+                            <td class="text-center">
+                                <a href="${formsUrl}" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center min-h-[44px] apply-btn">Candidate-se</a>
+                            </td>
+                        </tr>`;
+                }).join('');
+
+                container.innerHTML = `
+                    <div class="mt-4 overflow-x-auto rounded-xl bg-white border border-gray-200">
+                        <table class="jobs-table" aria-label="Vagas disponíveis">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Cliente</th>
+                                    <th scope="col">Cargo</th>
+                                    <th scope="col">Local</th>
+                                    <th scope="col">Remuneração</th>
+                                    <th scope="col">Candidatura</th>
+                                </tr>
+                            </thead>
+                            <tbody>${linhas}</tbody>
+                        </table>
+                    </div>`;
+            }
+
+            button.hidden = false;
+            button.addEventListener('click', carregarVagas);
+            if ('IntersectionObserver' in window) {
+                proximityObserver = new IntersectionObserver((entries) => {
+                    if (entries.some((entry) => entry.isIntersecting)) carregarVagas();
+                }, { rootMargin: '0px 0px 64px' });
+                proximityObserver.observe(jobs);
+            }
+        })();
+    </script>
 
 </body>
 </html>
