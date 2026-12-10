@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://consultoriarga.com.br/sitemap.xml
