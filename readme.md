@@ -82,7 +82,7 @@ site-rga/
 
 ## 📝 Informações de Contato
 
-- **Telefone/WhatsApp:** (92) 98152-2065
+- **Telefone/WhatsApp:** (21) 97897-7392
 - **E-mail:** oportunidades@consultoriarga.com.br
 - **Instagram:** @rgaconsultoriaderh
 - **Endereço:** R. das Águias, 960 - São Lázaro, Manaus - AM, 69073-140
