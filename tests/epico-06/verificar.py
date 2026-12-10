@@ -122,10 +122,11 @@ def verificar_contatos(home, problemas):
         problemas.append("index.html sem #contactForm com o endpoint e método POST esperados")
     links = [valor for _, tag, valor in home.referencias if tag == "a"]
     telefones = [valor for valor in links if valor.lower().startswith("tel:")]
-    whatsapps = [urlsplit(valor).path for valor in links if urlsplit(valor).hostname == "wa.me"]
+    whatsapps = [urlsplit(valor) for valor in links if urlsplit(valor).hostname == "wa.me"]
     if not telefones or set(telefones) != {TEL} or TELEFONE not in home.texto:
         problemas.append("index.html sem o telefone institucional esperado nos links e no texto")
-    if not whatsapps or set(whatsapps) != {f"/{WHATSAPP}"}:
+    if not whatsapps or any(url.scheme != "https" or url.netloc != "wa.me"
+                            or url.path != f"/{WHATSAPP}" for url in whatsapps):
         problemas.append("index.html sem os links wa.me com o número institucional esperado")
 
 

@@ -19,7 +19,7 @@ Na raiz do repositório, execute `python3 -m http.server 8765 --bind 127.0.0.1` 
 
 ## Contatos e integrações
 
-O telefone institucional desta entrega é **(21) 97897-7392**, com `tel:+5521978977392` e [WhatsApp](https://wa.me/5521978977392). O site base indica `oportunidades@consultoriarga.com.br` e `@rgaconsultoriaderh`. O responsável precisa confirmar os canais vigentes e os dados institucionais antes da publicação.
+O telefone institucional desta entrega é **(21) 97897-7392**, com `tel:+5521978977392` e [WhatsApp](https://wa.me/5521978977392). A home indica `oportunidades@consultoriarga.com.br`. A documentação anterior cita o Instagram `@rgaconsultoriaderh`. O perfil aguarda confirmação. O responsável precisa confirmar os canais vigentes e os dados institucionais antes da publicação.
 
 A home usa Tailwind Play CDN, Inter pelo Google Fonts e Turnstile. O formulário comercial usa Formspree e as vagas usam OpenSheet e Google Forms. Veja [contratos e riscos](docs/epicos/epico-06.md).
 

@@ -37,15 +37,16 @@ Em consulta pública somente leitura, `https://www.consultoriarga.com.br/` redir
 ## Evidências locais
 
 ```sh
-git archive 15becdbfbbf471f815ba2c031ef184ce168ee5ac | tar -x -C /tmp/rga-epico06-base
-python3 tests/epico-06/verificar.py /tmp/rga-epico06-base
+rga_base=$(mktemp -d)
+git archive 15becdbfbbf471f815ba2c031ef184ce168ee5ac | tar -x -C "$rga_base"
+python3 tests/epico-06/verificar.py "$rga_base"
 python3 tests/epico-06/verificar.py
 git grep -n -E '5521978977392|97897-7392|formspree.io/f/mnngbjkg|98152-2065|5592981522065' -- '*.html' '*.js'
 git diff --check 15becdbfbbf471f815ba2c031ef184ce168ee5ac
 git diff --exit-code 15becdbfbbf471f815ba2c031ef184ce168ee5ac -- index.html logo.png
 ```
 
-Crie o diretório temporário antes de extrair e use um diretório vazio. O verificador produziu a mesma saída na base e na branch, usando Python 3.12.14 e Node v24.22.3:
+O verificador produziu a mesma saída na base e na branch, usando Python 3.12.14 e Node v24.22.3:
 
 ```text
 HTMLParser tolerante: inspeção estrutural e sintática parcial, sem validar conformidade HTML.
